@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你真的了解日本嗎? | Epic Japan Explorer</title>
+<meta name="description" content="用 10 道簡單的是非題,測試你對日本文化、習俗與日常生活的了解。">
+<meta property="og:title" content="你真的了解日本嗎? | Epic Japan Explorer">
+<meta property="og:description" content="用 10 道簡單的是非題,測試你對日本文化、習俗與日常生活的了解。">
+<meta property="og:image" content="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/twquizbanner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://epicjapanexplorer.com/zh-tw/quiz.html">
+<link rel="alternate" hreflang="en" href="https://epicjapanexplorer.com/quiz.html">
+<link rel="alternate" hreflang="zh-TW" href="https://epicjapanexplorer.com/zh-tw/quiz.html">
+<link rel="alternate" hreflang="ko" href="https://epicjapanexplorer.com/ko/quiz.html">
+<link rel="alternate" hreflang="x-default" href="https://epicjapanexplorer.com/quiz.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --washi:#f4efe3;
+    --washi-deep:#ece3d0;
+    --sumi:#1e2222;
+    --aiiro:#1c3a5e;
+    --aiiro-deep:#122740;
+    --shu:#c1440e;
+    --shu-deep:#9c350a;
+    --gold:#b8862f;
+    --line:#d8cdb2;
+    --radius:2px;
+    --font-display:'Noto Serif TC', serif;
+    --font-body:'Noto Sans TC', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--washi);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(28,58,94,0.05), transparent 45%),
+      radial-gradient(circle at 90% 80%, rgba(193,68,14,0.06), transparent 40%);
+    color:var(--sumi);
+    font-family:var(--font-body);
+    line-height:1.7;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--shu);color:var(--washi);}
+
+  header{padding:48px 6vw 32px;border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:16px;margin-bottom:4px;}
+  .brand .mark{width:38px;height:38px;min-width:38px;flex:none;display:block;}
+  .brand .divider{width:1px;height:30px;background:var(--line);flex:none;}
+  .brand-name{
+    font-family:var(--font-display);font-weight:700;font-size:clamp(24px,4vw,32px);
+    color:var(--shu);line-height:1.1;
+  }
+  .brand-name .accent{color:var(--aiiro-deep);}
+  .back-link{
+    display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:13px;font-weight:700;
+    color:var(--aiiro-deep);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;
+  }
+  .back-link:hover{color:var(--shu);border-color:var(--shu);}
+
+  main{max-width:720px;margin:0 auto;padding:56px 6vw 80px;}
+  h1{
+    font-family:var(--font-display);font-weight:700;font-size:clamp(30px,5vw,44px);
+    color:var(--aiiro-deep);margin:0 0 6px;
+  }
+  .name{
+    font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--shu);
+    margin:0 0 28px;
+  }
+  p{font-size:15.5px;color:#33372f;margin:0 0 20px;}
+
+  .divider-rule{border:none;border-top:1px solid var(--line);margin:40px 0;}
+
+  h2{
+    font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--aiiro-deep);
+    margin:0 0 14px;display:flex;align-items:center;gap:8px;
+  }
+  h2::before{content:"";width:18px;height:2px;background:var(--shu);}
+  .contact-box{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;
+  }
+  .contact-box a{color:var(--shu);font-weight:700;text-decoration:none;border-bottom:1px solid var(--shu);}
+  .note{font-size:13px;color:#9a9488;margin-top:14px;}
+
+  footer{
+    padding:36px 6vw 48px;border-top:1px solid var(--line);
+    font-size:12px;color:#7d7a70;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+
+
+  /* ===== Quiz: indigo hero + washi paper ===== */
+  header{padding:18px 5vw 14px;}
+  .brand-name{font-size:clamp(20px,5vw,26px);}
+  .back-link{margin-top:10px;font-size:12.5px;}
+  .qhero{position:relative;background:var(--aiiro-deep);color:#fff;overflow:hidden;padding:26px 5vw 96px;text-align:center;}
+  .qhero::before{content:"";position:absolute;inset:0;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30' fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M0 30a30 30 0 0 1 60 0M10 30a20 20 0 0 1 40 0M20 30a10 10 0 0 1 20 0'/%3E%3C/svg%3E");background-size:60px 30px;}
+  .qhero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--shu) 0 33%,var(--gold) 33% 66%,var(--shu) 66%);}
+  .qhero > *{position:relative;}
+  .qeyebrow{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#e3c27a;margin:0 0 8px;}
+  .qhero h1{color:#fff;margin:0 0 8px;font-size:clamp(28px,7.2vw,46px);line-height:1.15;letter-spacing:.01em;}
+  .qhero h1 em{font-style:normal;color:#ff8a5c;}
+  .quiz-intro{color:#cfd8e6;font-size:14.5px;max-width:460px;margin:0 auto;line-height:1.65;}
+  main.quiz{max-width:640px;margin:-72px auto 0;padding:0 4.5vw 64px;position:relative;}
+
+  .q-meta{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:10px;color:#fff;}
+  .q-progress{font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:.04em;color:#fff;text-transform:none;margin:0;}
+  .q-progress b{font-size:26px;color:#ff8a5c;margin-right:2px;}
+  .q-score-live{font-size:12px;font-weight:700;letter-spacing:.1em;color:#e3c27a;}
+  .q-segs{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:16px;}
+  .q-segs i{height:5px;background:rgba(255,255,255,.28);border-radius:3px;transition:background .3s,transform .3s;}
+  .q-segs i.cur{background:#fff;transform:scaleY(1.5);}
+  .q-segs i.ok{background:#5fc08a;} .q-segs i.ng{background:#e5654f;}
+
+  .q-card{position:relative;background:#fff;border:1px solid var(--line);border-top:4px solid var(--shu);border-radius:6px;padding:26px 20px 22px;box-shadow:0 14px 34px -14px rgba(18,39,64,.35);overflow:hidden;}
+  .q-card::after{content:attr(data-n);position:absolute;right:-6px;top:-18px;font-family:var(--font-display);font-weight:700;font-size:112px;line-height:1;color:var(--washi-deep);opacity:.75;pointer-events:none;}
+  .q-card > *{position:relative;z-index:1;}
+  .q-tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.2em;color:var(--shu);border:1px solid var(--shu);padding:2px 9px 2px 11px;margin-bottom:12px;}
+  .q-text{font-family:var(--font-display);font-weight:700;font-size:clamp(20px,5.2vw,26px);color:var(--aiiro-deep);line-height:1.5;margin:0 0 22px;min-height:3em;}
+  .q-card.enter{animation:qIn .38s cubic-bezier(.2,.8,.2,1);}
+  @keyframes qIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .q-answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .q-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;padding:12px 8px;border:2px solid var(--line);background:var(--washi);color:var(--aiiro-deep);border-radius:8px;font-family:var(--font-display);font-weight:700;font-size:20px;letter-spacing:.04em;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s,border-color .2s,color .2s;-webkit-tap-highlight-color:transparent;}
+  .q-btn svg{width:38px;height:38px;fill:none;stroke-width:5;stroke-linecap:round;}
+  #btnTrue svg{stroke:var(--aiiro);} #btnFalse svg{stroke:var(--shu);}
+  .q-btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 10px 18px -10px rgba(18,39,64,.5);border-color:var(--aiiro);background:#fff;}
+  #btnFalse:hover:not(:disabled){border-color:var(--shu);}
+  .q-btn:active:not(:disabled){transform:scale(.97);}
+  .q-btn:focus-visible,.q-next:focus-visible,.r-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .q-btn:disabled{cursor:default;}
+  .q-btn.is-correct{background:#2f7d4f;border-color:#2f7d4f;color:#fff;animation:pop .4s ease-out;}
+  .q-btn.is-correct svg{stroke:#fff !important;}
+  .q-btn.is-wrong{background:#b3321f;border-color:#b3321f;color:#fff;animation:shake .4s;}
+  .q-btn.is-wrong svg{stroke:#fff;}
+  .q-btn.is-dim,.q-btn.is-wrong{display:none;}
+  .q-answers.solved{grid-template-columns:1fr;}
+  @keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+  @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+  .q-feedback{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;margin-top:18px;padding:14px 14px 14px 12px;background:var(--washi);border-radius:6px;border-left:5px solid var(--line);font-size:14.5px;line-height:1.7;color:#33372f;animation:fbIn .35s ease-out;}
+  .q-feedback.ok{border-color:#2f7d4f;background:#eef6f0;} .q-feedback.ng{border-color:#b3321f;background:#fbefec;}
+  @keyframes fbIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .q-seal{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:20px;flex:none;animation:stamp .45s cubic-bezier(.3,1.6,.5,1);}
+  .ok .q-seal{background:#2f7d4f;} .ng .q-seal{background:#b3321f;}
+  @keyframes stamp{from{transform:scale(2.2) rotate(-18deg);opacity:0}to{transform:none;opacity:1}}
+  .q-verdict{display:block;font-family:var(--font-display);font-weight:700;font-size:17px;margin-bottom:2px;}
+  .ok .q-verdict{color:#2f7d4f;} .ng .q-verdict{color:#b3321f;}
+
+  .q-next,.r-btn{font-family:var(--font-body);font-size:16px;font-weight:700;letter-spacing:.03em;min-height:54px;padding:12px 26px;border:2px solid var(--shu);background:var(--shu);color:#fff;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,background .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent;}
+  .q-next{margin-top:16px;width:100%;box-shadow:0 8px 16px -8px rgba(193,68,14,.7);animation:fbIn .35s ease-out;}
+  .q-next:hover,.r-btn:hover{background:var(--shu-deep);border-color:var(--shu-deep);transform:translateY(-2px);}
+  .q-next:active,.r-btn:active{transform:scale(.98);}
+  .r-btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.7);}
+  .r-btn.alt:hover{background:#fff;color:var(--aiiro-deep);border-color:#fff;}
+
+  /* ===== Result ===== */
+  .result{position:relative;text-align:center;background:var(--aiiro-deep);color:#fff;border-radius:8px;padding:34px 20px 28px;overflow:hidden;box-shadow:0 14px 34px -14px rgba(18,39,64,.55);animation:qIn .5s cubic-bezier(.2,.8,.2,1);}
+  .result::before{content:"";position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30' fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M0 30a30 30 0 0 1 60 0M10 30a20 20 0 0 1 40 0M20 30a10 10 0 0 1 20 0'/%3E%3C/svg%3E");background-size:60px 30px;}
+  .result > *{position:relative;}
+  .r-ring{position:relative;width:160px;height:160px;margin:0 auto 14px;}
+  .r-ring svg{width:100%;height:100%;transform:rotate(-90deg);}
+  .r-ring circle{fill:none;stroke-width:10;}
+  .r-ring .bg{stroke:rgba(255,255,255,.15);}
+  .r-ring .fg{stroke:#ff8a5c;stroke-linecap:round;stroke-dasharray:402;stroke-dashoffset:402;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1) .15s;}
+  .result.perfect .r-ring .fg{stroke:#f0c75e;}
+  .r-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;line-height:1;}
+  .r-num b{font-size:54px;} .r-num span{font-size:14px;letter-spacing:.14em;color:#cfd8e6;margin-top:6px;}
+  .r-score{padding:0 62px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#e3c27a;margin:0 0 8px;}
+  .r-msg{font-family:var(--font-display);font-weight:700;font-size:clamp(22px,6vw,30px);line-height:1.35;color:#fff;margin:0 0 24px;}
+  .r-msg.perfect{font-size:clamp(25px,7vw,34px);color:#f0c75e;animation:pop .8s ease-out;text-shadow:0 0 22px rgba(240,199,94,.45);}
+  .r-seal{display:none;position:absolute;right:10px;top:10px;width:66px;height:66px;border:3px solid #f0c75e;border-radius:50%;color:#f0c75e;font-family:var(--font-display);font-weight:700;font-size:10.5px;letter-spacing:.06em;line-height:1.2;text-align:center;align-items:center;justify-content:center;transform:rotate(14deg);animation:stamp .7s .5s cubic-bezier(.3,1.6,.5,1) backwards;}
+  .result.perfect .r-seal{display:flex;}
+  .r-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+  .r-btns .r-btn{flex:1 1 180px;}
+  .petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50;}
+  .petals i{position:absolute;top:-30px;width:14px;height:11px;background:linear-gradient(135deg,#ffd6e0,#ff9db8);border-radius:80% 0 80% 0;opacity:.95;animation:fall linear forwards;}
+  @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot));opacity:.85;}}
+  body.is-result .qhero{display:none;}
+  body.is-result main.quiz{margin-top:28px;}
+  [hidden]{display:none !important;}
+  .q-feedback i{font-style:normal;font-weight:700;}
+  footer{margin-top:0;}
+  @media (max-width:420px){.q-card{padding:22px 16px 18px;}.q-btn{min-height:86px;}.q-card::after{font-size:92px;}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;}.petals{display:none;}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4714065032332222"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12,100 L60,22 L108,100 Z" fill="#1c3a5e"/><path d="M60,22 L74,50 L46,50 Z" fill="#f4efe3"/></svg>
+    <span class="divider"></span>
+    <span class="brand-name">Epic<span class="accent"> Japan</span> Explorer</span>
+  </div>
+  <a class="back-link" href="./">&larr; 回到地圖</a>
+</header>
+
+<div class="qhero">
+  <p class="qeyebrow">文化 &middot; 習俗 &middot; 日常生活</p>
+  <h1>你真的了解<em>日本</em>嗎?</h1>
+  <p class="quiz-intro">用 10 道簡單的題目,測試你對日本文化、習俗與日常生活的了解!</p>
+</div>
+
+<main class="quiz">
+  <section id="quizPlay" aria-live="polite">
+    <div class="q-meta">
+      <div class="q-progress" id="qProgress">第 <b>1</b> 題 / 共 10 題</div>
+      <div class="q-score-live" id="qLive"></div>
+    </div>
+    <div class="q-segs" id="qSegs" aria-hidden="true"></div>
+    <div class="q-card" id="qCard" data-n="01">
+      <span class="q-tag" id="qTag">第 01 題</span>
+      <p class="q-text" id="qText"></p>
+      <div class="q-answers">
+        <button type="button" class="q-btn" id="btnTrue" data-v="true"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/></svg>對</button>
+        <button type="button" class="q-btn" id="btnFalse" data-v="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8l24 24M32 8L8 32"/></svg>錯</button>
+      </div>
+      <div class="q-feedback" id="qFeedback" hidden></div>
+      <button type="button" class="q-next" id="qNext" hidden>下一題</button>
+    </div>
+  </section>
+
+  <section id="quizResult" class="result" hidden>
+    <div class="r-seal" aria-hidden="true">滿分<br>達成</div>
+    <p class="r-score" id="rScore"></p>
+    <div class="r-ring">
+      <svg viewBox="0 0 150 150" aria-hidden="true"><circle class="bg" cx="75" cy="75" r="64"/><circle class="fg" id="rFg" cx="75" cy="75" r="64"/></svg>
+      <div class="r-num"><b id="rNum">0</b><span>滿分 10 分</span></div>
+    </div>
+    <p class="r-msg" id="rMsg"></p>
+    <div class="r-btns">
+      <button type="button" class="r-btn" id="btnAgain">再玩一次</button>
+      <a class="r-btn alt" id="btnHome" href="https://epicjapanexplorer.com/zh-tw/">回到首頁</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>&copy; 2026 Epic Japan Explorer &mdash; epicjapanexplorer</span>
+  <span><a href="./" style="color:var(--shu);font-weight:700;text-decoration:none;border-bottom:1px solid var(--shu);">&larr; 回到地圖</a></span>
+</footer>
+
+<script>
+(function(){
+  var Q=[
+    {q:"在日本的餐廳,通常不需要給小費。",a:true,e:"日本沒有給小費的習慣。部分傳統高級日式旅館會收下名為「心付け(kokorozuke)」的小小心意,但絕非必要。"},
+    {q:"筷子夾不起來的食物,可以直接用筷子戳起來。",a:false,e:"用筷子戳食物被視為失禮的行為。請改把食物分成小塊再夾取。"},
+    {q:"日本遊客最多的登山健行山岳位於東京。",a:true,e:"位於東京八王子的高尾山,全年都有許多登山客造訪。交通便利、自然景觀豐富、健行步道完善,因此廣受歡迎。"},
+    {q:"覺得冷的時候,可以直接跳進溫泉泡湯。",a:false,e:"進入公共浴池前,請先洗淨身體或以熱水沖洗,並遵守設施的泡湯規定。"},
+    {q:"東京和大阪搭手扶梯時,站立的位置不同。",a:true,e:"一般來說,東京人站左側,大阪人站右側。不過各地做法不一,且為了安全,不建議在手扶梯上行走。"},
+    {q:"日本的葬禮通常在神社舉行。",a:false,e:"日本的葬禮大多採佛教儀式。也有神道葬禮,稱為「神葬祭(shinsōsai)」。"},
+    {q:"日本的小學生會自己打掃教室。",a:true,e:"學生經常自己打掃教室與走廊,這有助於培養責任感與合作精神。"},
+    {q:"在佛寺祈禱時,人們會拍手。",a:false,e:"在佛寺,人們通常雙手合十、安靜祈禱。拍手通常與神社的參拜儀式有關。"},
+    {q:"神道教的最高神明是一位女神。",a:true,e:"天照大御神是太陽女神,也是日本皇室的祖神,是神道中最重要的神明之一。"},
+    {q:"在日本的電車上講電話被視為沒禮貌。",a:true,e:"一般期待乘客避免在電車上通話。請將手機調成靜音,下車後再回電。"}
+  ];
+  var i=0,score=0,answered=false,marks=[];
+  var $=function(id){return document.getElementById(id);};
+  var play=$('quizPlay'),res=$('quizResult'),bT=$('btnTrue'),bF=$('btnFalse'),fb=$('qFeedback'),nx=$('qNext'),card=$('qCard'),segs=$('qSegs');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pad=function(n){return (n<10?'0':'')+n;};
+  for(var s=0;s<Q.length;s++){segs.appendChild(document.createElement('i'));}
+  function paintSegs(){
+    for(var k=0;k<Q.length;k++){
+      segs.children[k].className=(k<marks.length)?(marks[k]?'ok':'ng'):(k===i?'cur':'');
+    }
+  }
+  function show(){
+    answered=false;
+    $('qProgress').innerHTML='第 <b>'+(i+1)+'</b> 題 / 共 '+Q.length+' 題';
+    $('qLive').textContent=marks.length?('得分 '+score):'';
+    $('qTag').textContent='第 '+pad(i+1)+' 題';
+    card.setAttribute('data-n',pad(i+1));
+    $('qText').textContent=Q[i].q;
+    [bT,bF].forEach(function(b){b.disabled=false;b.className='q-btn';});
+    document.querySelector('.q-answers').classList.remove('solved');
+    fb.hidden=true;nx.hidden=true;
+    nx.innerHTML=(i===Q.length-1)?'查看我的成績 &rarr;':'下一題 &rarr;';
+    paintSegs();
+    if(!reduce){card.classList.remove('enter');void card.offsetWidth;card.classList.add('enter');}
+  }
+  function answer(val){
+    if(answered)return; answered=true;
+    var ok=(val===Q[i].a); if(ok)score++; marks.push(ok);
+    [bT,bF].forEach(function(b){
+      var v=(b.getAttribute('data-v')==='true');
+      b.disabled=true;
+      if(v===Q[i].a) b.classList.add('is-correct');
+      else b.classList.add('is-dim');
+    });
+    document.querySelector('.q-answers').classList.add('solved');
+    fb.className='q-feedback '+(ok?'ok':'ng');
+    fb.innerHTML='<span class="q-seal" aria-hidden="true">'+(ok?'✓':'✕')+'</span><div><span class="q-verdict">'+(ok?'答對了!':'差一點 — 正確答案是「'+(Q[i].a?'對':'錯')+'」。')+'</span>'+Q[i].e+'</div>';
+    fb.hidden=false;nx.hidden=false;
+    $('qLive').textContent='得分 '+score;
+    paintSegs();
+    nx.focus({preventScroll:true});
+    try{nx.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});}catch(e){}
+  }
+  function petals(){
+    if(reduce)return;
+    var box=document.createElement('div');box.className='petals';
+    for(var n=0;n<34;n++){
+      var p=document.createElement('i'),d=3.2+Math.random()*3;
+      p.style.left=(Math.random()*100)+'vw';
+      p.style.setProperty('--dx',((Math.random()*160)-80)+'px');
+      p.style.setProperty('--rot',((Math.random()*720)-360)+'deg');
+      p.style.animationDuration=d+'s';p.style.animationDelay=(Math.random()*1.6)+'s';
+      p.style.width=(10+Math.random()*9)+'px';p.style.height=(8+Math.random()*7)+'px';
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box);},8500);
+  }
+  function finish(){
+    play.hidden=true;res.hidden=false;document.body.classList.add('is-result');
+    $('rScore').textContent='你的成績:'+score+' / '+Q.length;
+    $('rNum').textContent=score;
+    var m=$('rMsg'),t;
+    if(score<=3)t="你才剛起步!";
+    else if(score<=6)t="還不錯喔,日本探險家!";
+    else if(score<=9)t="你相當了解日本!";
+    else t="等等…你該不會是日本人吧?";
+    m.textContent=t; m.className='r-msg'+(score===10?' perfect':'');
+    res.className='result'+(score===10?' perfect':'');
+    var fg=$('rFg');fg.style.transition='none';fg.style.strokeDashoffset='402';void fg.getBoundingClientRect();
+    fg.style.transition='';fg.style.strokeDashoffset=String(402-402*score/Q.length);
+    if(score===10)petals();
+    window.scrollTo(0,0);
+  }
+  bT.addEventListener('click',function(){answer(true);});
+  bF.addEventListener('click',function(){answer(false);});
+  nx.addEventListener('click',function(){ if(!answered)return; i++; if(i>=Q.length)finish(); else show(); });
+  $('btnAgain').addEventListener('click',function(){i=0;score=0;marks=[];res.hidden=true;play.hidden=false;document.body.classList.remove('is-result');var pb=document.querySelector('.petals');if(pb)pb.remove();show();window.scrollTo(0,0);});
+  show();
+})();
+</script>
+</body>
+</html>
