@@ -123,6 +123,8 @@ const mapEl=document.getElementById('map');
 const map=new maplibregl.Map({container:'map',style:STYLE,bounds:b,fitBoundsOptions:FIT,attributionControl:false,maxZoom:18,preserveDrawingBuffer:true,canvasContextAttributes:{preserveDrawingBuffer:true}});
 map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
 map.addControl(new maplibregl.AttributionControl({customAttribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>'}));
+window.addEventListener('load',()=>{map.resize();map.fitBounds(b,{...FIT,duration:0})});
+window.addEventListener('resize',()=>{map.resize()});
 let loaded=false,fell=false;
 map.on('error',()=>{if(!loaded&&!fell){fell=true;map.setStyle(RASTER)}});
 function decorate(){
@@ -144,7 +146,7 @@ map.on('zoom',tz);map.on('load',tz);tz();
 S.forEach((s,i)=>{
  const el=document.createElement('div');el.className='pinw';el.innerHTML='<div class="pin">'+(i+1)+'</div><div class="pn">'+s.n+'</div>';
  el.addEventListener('click',e=>{e.stopPropagation();sel(i,true)});
- new maplibregl.Marker({element:el}).setLngLat(pts[i]).addTo(map);
+ new maplibregl.Marker({element:el,anchor:'left',offset:[-14,0]}).setLngLat(pts[i]).addTo(map);
 });
 function mark(i){
  document.querySelectorAll('.stop').forEach((e,j)=>e.classList.toggle('on',i===j));
