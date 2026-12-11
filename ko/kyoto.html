@@ -335,6 +335,9 @@
   .d-extra-list li{font-size:14px;color:#454a45;line-height:1.6;padding:8px 0;border-top:1px dashed var(--line);}
   .d-extra-list li:first-child{border-top:none;}
   .d-extra-list li b{display:block;color:var(--aiiro-deep);font-weight:700;}
+  .course-banner{display:block;margin-top:14px;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 4px 14px rgba(179,38,30,.28);border:1px solid rgba(179,38,30,.25);}
+  .course-banner img{width:100%;height:auto;display:block;transition:transform .25s;}
+  .course-banner:hover img{transform:scale(1.02);}
   .area-guide-link{
     display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:700;
     color:var(--shu);text-decoration:none;border-bottom:1px solid var(--shu);padding-bottom:1px;
@@ -1192,6 +1195,7 @@
       <div class="d-intro">많은 일본 여행자에게 교토는 천 년이 넘는 세월 동안 황도(皇都)였던 일본의 정신적·문화적 중심지입니다. 완벽하게 보존된 사찰, 고요한 선(禪) 돌 정원, 우아한 게이샤 거리로 유명하며, 고전적인 일본의 미학, 세련된 다도 문화, 빼어난 계절의 아름다움을 향한 비할 데 없는 몰입형 여행을 선사합니다.</div>
       <div class="d-nick">꼭 해봐야 할 체험 3가지</div>
       <ul class="d-extra-list"><li><b>1. 금각사(긴카쿠지)의 황금빛 찬란함 감상하기</b>위 두 층이 눈부신 금박으로 완전히 덮인, 일본에서 가장 상징적인 선종 사찰 중 하나인 긴카쿠지에 감탄해 보세요. 반짝이는 건물 외관을 비추는 거울 같은 연못, 주변의 소나무와 잘 가꾼 정원이 어우러져 어느 계절에나 잊지 못할 광경을 선사합니다.</li><li><b>2. 기요미즈데라의 목조 무대에서 탁 트인 시내 전망 감상하기</b>778년에 창건되어 오토와산 중턱에 자리한 고찰 기요미즈데라를 찾아 보세요. 못을 하나도 쓰지 않고 지은 유명한 웅장한 목조 무대에 나서면 교토의 숨 막히는 전망이 펼쳐지며, 봄 벚꽃이나 가을 단풍에 둘러싸인 모습이 특히 매혹적입니다.</li><li><b>3. 유서 깊은 히가시야마에서 교토의 전통 거리 거닐기</b>운치 있는 돌길이 이어지는 히가시야마에서 시간을 거슬러 올라가 보세요. 전통 목조 찻집, 공예품 가게, 카페가 늘어선 보존된 보행자 언덕길 니넨자카와 산넨자카를 걸어, 웅장한 야사카 탑(오층탑)의 실루엣을 향해 올라 보세요.</li></ul>
+      <a class="course-banner" href="kyoto-course.html"><img src="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner_kr.jpg" alt="교토 하루 정석 모델 코스 — 지도로 코스 보기"></a>
       <a class="area-guide-link" href="kyoto-areas.html">교토부 지역별 가이드 보기 →</a>
       <div class="d-pop">인구: 250만 (약)</div>
       
@@ -2884,6 +2888,7 @@ function seasonalGuideHtml(code){
 
 /* Prefectures with a dedicated "by area" sub-page (real boundary map + named
    destinations within the prefecture). Empty/undefined for a code = no link shown. */
+const COURSE_BANNERS = {26:{href:'kyoto-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner_kr.jpg',alt:'교토 하루 정석 모델 코스 — 지도로 코스 보기'}};
 const AREA_GUIDE_PAGES = {
   1: 'hokkaido-areas.html', 2: 'aomori-areas.html', 3: 'iwate-areas.html', 4: 'miyagi-areas.html',
   5: 'akita-areas.html', 6: 'yamagata-areas.html', 7: 'fukushima-areas.html',
@@ -3739,6 +3744,7 @@ function renderDetail(row){
       <div class="d-nick">${row[FIELD.nick]}</div>
       <div class="d-intro">${row[FIELD.intro]}</div>
       ${prefExtraHtml(row[FIELD.code])}
+      ${COURSE_BANNERS[row[FIELD.code]] ? `<a class="course-banner" href="${COURSE_BANNERS[row[FIELD.code]].href}"><img src="${COURSE_BANNERS[row[FIELD.code]].img}" alt="${COURSE_BANNERS[row[FIELD.code]].alt}"></a>` : ''}
       ${AREA_GUIDE_PAGES[row[FIELD.code]] ? `<a class="area-guide-link" href="${AREA_GUIDE_PAGES[row[FIELD.code]]}">${KO_NAMES[row[FIELD.code]]} 지역별 가이드 보기 →</a>` : ''}
       <div class="d-pop">인구: ${row[FIELD.pop]} (약)</div>
       ${buildShareWidget(
