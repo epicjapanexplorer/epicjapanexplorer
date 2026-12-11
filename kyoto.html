@@ -334,6 +334,9 @@
   .d-extra-list li{font-size:14px;color:#454a45;line-height:1.6;padding:8px 0;border-top:1px dashed var(--line);}
   .d-extra-list li:first-child{border-top:none;}
   .d-extra-list li b{display:block;color:var(--aiiro-deep);font-weight:700;}
+  .course-banner{display:block;margin-top:14px;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 4px 14px rgba(179,38,30,.28);border:1px solid rgba(179,38,30,.25);}
+  .course-banner img{width:100%;height:auto;display:block;transition:transform .25s;}
+  .course-banner:hover img{transform:scale(1.02);}
   .area-guide-link{
     display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:700;
     color:var(--shu);text-decoration:none;border-bottom:1px solid var(--shu);padding-bottom:1px;
@@ -1189,6 +1192,7 @@
       <div class="d-intro">For many Japanese travelers, Kyoto is the spiritual and cultural heart of Japan, serving as the imperial capital for over a millennium. Celebrated for its perfectly preserved temples, serene Zen stone gardens, and elegant geisha districts, it offers an unmatched immersive journey into classic Japanese aesthetics, refined tea culture, and exquisite seasonal beauty.</div>
       <div class="d-nick">3 Must-Do Experiences</div>
       <ul class="d-extra-list"><li><b>1. Admire the Golden Splendor of Kinkaku-ji (The Golden Pavilion)</b>Marvel at Kinkaku-ji, one of Japan's most iconic Zen temples, whose top two floors are entirely covered in brilliant gold leaf. Set beside a mirror-like pond that reflects its shimmering facade against surrounding pine trees and manicured gardens, it offers an unforgettable sight in any season.</li><li><b>2. Take in Panoramic City Views from the Wooden Stage of Kiyomizu-dera</b>Visit Kiyomizu-dera, an ancient Buddhist temple founded in 778 and perched on Mount Otowa. Walk out onto its famous grand wooden stage—built entirely without nails—for breathtaking views over Kyoto, particularly mesmerizing framed by spring cherry blossoms or autumn maples.</li><li><b>3. Stroll Through Traditional Kyoto Streets in Historic Higashiyama</b>Step back in time along the atmospheric stone-paved lanes of Higashiyama. Wander down Ninenzaka and Sannenzaka preserved pedestrian slopes lined with traditional wooden teahouses, craft shops, and cafes, leading toward the majestic five-story silhouette of Yasaka Pagoda.</li></ul>
+      <a class="course-banner" href="kyoto-course.html"><img src="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner_en.jpg" alt="Kyoto in One Day: Classic Model Course — see the route on the map"></a>
       <a class="area-guide-link" href="kyoto-areas.html">See Kyoto by area →</a>
       <div class="d-pop">Population: 2.5M (approx.)</div>
       
@@ -3384,6 +3388,7 @@ function seasonalGuideHtml(code){
 
 /* Prefectures with a dedicated "by area" sub-page (real boundary map + named
    destinations within the prefecture). Empty/undefined for a code = no link shown. */
+const COURSE_BANNERS = {26:{href:'kyoto-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner_en.jpg',alt:'Kyoto in One Day: Classic Model Course — see the route on the map'}};
 const AREA_GUIDE_PAGES = {
   1: 'hokkaido-areas.html', 2: 'aomori-areas.html', 3: 'iwate-areas.html', 4: 'miyagi-areas.html',
   5: 'akita-areas.html', 6: 'yamagata-areas.html', 7: 'fukushima-areas.html',
@@ -4812,6 +4817,7 @@ function renderDetail(row){
       <div class="d-nick">${row[FIELD.nick]}</div>
       <div class="d-intro">${row[FIELD.intro]}</div>
       ${prefExtraHtml(row[FIELD.code])}
+      ${COURSE_BANNERS[row[FIELD.code]] ? `<a class="course-banner" href="${COURSE_BANNERS[row[FIELD.code]].href}"><img src="${COURSE_BANNERS[row[FIELD.code]].img}" alt="${COURSE_BANNERS[row[FIELD.code]].alt}"></a>` : ''}
       ${AREA_GUIDE_PAGES[row[FIELD.code]] ? `<a class="area-guide-link" href="${AREA_GUIDE_PAGES[row[FIELD.code]]}">See ${row[FIELD.name]} by area →</a>` : ''}
       <div class="d-pop">Population: ${row[FIELD.pop]} (approx.)</div>
       ${buildShareWidget(

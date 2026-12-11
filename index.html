@@ -334,6 +334,9 @@
   .d-extra-list li{font-size:14px;color:#454a45;line-height:1.6;padding:8px 0;border-top:1px dashed var(--line);}
   .d-extra-list li:first-child{border-top:none;}
   .d-extra-list li b{display:block;color:var(--aiiro-deep);font-weight:700;}
+  .course-banner{display:block;margin-top:14px;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 4px 14px rgba(179,38,30,.28);border:1px solid rgba(179,38,30,.25);}
+  .course-banner img{width:100%;height:auto;display:block;transition:transform .25s;}
+  .course-banner:hover img{transform:scale(1.02);}
   .area-guide-link{
     display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:700;
     color:var(--shu);text-decoration:none;border-bottom:1px solid var(--shu);padding-bottom:1px;
@@ -2996,6 +2999,7 @@ function seasonalGuideHtml(code){
 
 /* Prefectures with a dedicated "by area" sub-page (real boundary map + named
    destinations within the prefecture). Empty/undefined for a code = no link shown. */
+const COURSE_BANNERS = {26:{href:'kyoto-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner_en.jpg',alt:'Kyoto in One Day: Classic Model Course — see the route on the map'}};
 const AREA_GUIDE_PAGES = {
   1: 'hokkaido-areas.html', 2: 'aomori-areas.html', 3: 'iwate-areas.html', 4: 'miyagi-areas.html',
   5: 'akita-areas.html', 6: 'yamagata-areas.html', 7: 'fukushima-areas.html',
@@ -4424,6 +4428,7 @@ function renderDetail(row){
       <div class="d-nick">${row[FIELD.nick]}</div>
       <div class="d-intro">${row[FIELD.intro]}</div>
       ${prefExtraHtml(row[FIELD.code])}
+      ${COURSE_BANNERS[row[FIELD.code]] ? `<a class="course-banner" href="${COURSE_BANNERS[row[FIELD.code]].href}"><img src="${COURSE_BANNERS[row[FIELD.code]].img}" alt="${COURSE_BANNERS[row[FIELD.code]].alt}"></a>` : ''}
       ${AREA_GUIDE_PAGES[row[FIELD.code]] ? `<a class="area-guide-link" href="${AREA_GUIDE_PAGES[row[FIELD.code]]}">See ${row[FIELD.name]} by area →</a>` : ''}
       <div class="d-pop">Population: ${row[FIELD.pop]} (approx.)</div>
       ${buildShareWidget(

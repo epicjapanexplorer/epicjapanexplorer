@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classic Kyoto One-Day Model Course (Perfect Kyoto in 11 Hours) | Epic Japan Explorer</title>
+<meta name="description" content="An 11-hour classic Kyoto day starting from Kyoto Station at 6:30 AM: Fushimi Inari, Kiyomizu-dera, Nishiki Market, Nijo Castle, Kinkaku-ji and Arashiyama. See the route and transport on a map, and save it as a PDF.">
+<link rel="canonical" href="https://epicjapanexplorer.com/kyoto-course.html">
+<link rel="alternate" hreflang="en" href="https://epicjapanexplorer.com/kyoto-course.html">
+<link rel="alternate" hreflang="ja" href="https://epicjapanexplorer.com/jp/kyoto-course.html">
+<link rel="alternate" hreflang="zh-TW" href="https://epicjapanexplorer.com/zh-tw/kyoto-course.html">
+<link rel="alternate" hreflang="ko" href="https://epicjapanexplorer.com/ko/kyoto-course.html">
+<link rel="alternate" hreflang="x-default" href="https://epicjapanexplorer.com/kyoto-course.html">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --washi:#fafafa; --washi-deep:#f0eeec; --sumi:#2d3748; --aiiro:#1a365d; --aiiro-deep:#0f2340;
+    --shu:#c53030; --shu-deep:#9b2c2c; --gold:#ecc94b; --line:#e2e8f0; --radius:2px;
+    --font-display:'Shippori Mincho', serif; --font-body:'Noto Sans JP', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--washi);color:var(--sumi);font-family:var(--font-body);line-height:1.7;}
+  a{color:inherit;}
+  header{padding:40px 6vw 28px;border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:16px;margin-bottom:4px;}
+  .brand .mark{width:34px;height:34px;min-width:34px;flex:none;display:block;}
+  .brand .divider{width:1px;height:26px;background:var(--line);flex:none;}
+  .brand-name{font-family:var(--font-display);font-weight:700;font-size:clamp(20px,3.6vw,26px);color:var(--shu);line-height:1.1;}
+  .brand-name .accent{color:var(--aiiro-deep);}
+  .back-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;font-weight:700;color:var(--aiiro-deep);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;}
+  .back-link:hover{color:var(--shu);border-color:var(--shu);}
+  .intro{max-width:1200px;margin:0 auto;padding:32px 6vw 8px;}
+  .eyebrow{font-size:12px;letter-spacing:.12em;color:#b7791f;font-weight:700;margin-bottom:8px;}
+  h1{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,4.6vw,38px);color:var(--aiiro-deep);margin:0 0 8px;}
+  .meta{font-size:14px;color:#5a5f5f;}
+  .tip{margin-top:12px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);padding:8px 12px;font-size:13.5px;}
+  .top-btns{margin-top:14px}
+  .top-btns button{border:1px solid var(--shu);background:#fff;color:var(--shu);font-weight:700;border-radius:var(--radius);padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+  .top-btns button:hover{background:var(--shu);color:#fff}
+  .wrap{max-width:1200px;margin:0 auto;padding:16px 6vw 70px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;align-items:start}
+  #map{height:calc(100vh - 24px);max-height:760px;border-radius:var(--radius);border:1px solid var(--line);background:#e8e4dc;position:sticky;top:12px;overflow:hidden;z-index:0}
+  .reset{z-index:5;position:absolute;right:10px;top:10px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:6px 10px;font-size:13px;cursor:pointer;color:var(--sumi);font-family:inherit}
+  @media(max-width:800px){.wrap{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 0 60px}.intro{padding-bottom:12px}#map{order:-1;height:36vh;position:sticky;top:0;z-index:10;max-height:none;border-radius:0;border-width:0 0 1px}#list{padding:0 4vw}.btns,.note{margin-left:0}}
+  .stop{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;scroll-margin-top:38vh;transition:box-shadow .2s}
+  .stop.on{box-shadow:0 0 0 2px var(--shu)}
+  .stop img{display:block;width:100%;height:150px;object-fit:cover;background:var(--washi-deep)}
+  .sb{padding:12px 16px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+  .num{width:30px;height:30px;border-radius:50%;background:var(--aiiro-deep);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .stop.on .num{background:var(--shu)}
+  .time{font-size:12.5px;color:var(--shu);font-weight:700;letter-spacing:.04em}
+  .name{font-family:var(--font-display);font-size:19px;font-weight:700;margin:0;color:var(--aiiro-deep)}
+  .desc{font-size:14px;margin:4px 0 0;color:#33372f}
+  .eat{margin-top:8px;background:#fdf3f1;border-left:3px solid var(--shu);padding:4px 10px;font-size:13px}
+  .move{margin:4px 0 4px 16px;padding-left:22px;border-left:3px dotted var(--shu);font-size:13px;color:#5a5f5f;min-height:30px;display:flex;align-items:center}
+  .btns{margin-top:16px;display:grid;gap:8px}
+  .btns a{display:block;text-align:center;padding:12px;border-radius:var(--radius);background:var(--shu);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+  .btns a:hover{background:var(--shu-deep)}
+  .note{color:#8a8f8f;font-size:12px;margin-top:12px}
+  .pinw{display:flex;align-items:center;gap:6px;cursor:pointer}
+  .pin{width:28px;height:28px;border-radius:50%;background:var(--shu);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.45);font-size:13px}
+  .pin.on{background:#111;transform:scale(1.2)}
+  .pn{font-weight:700;font-size:13px;background:#fff;padding:1px 7px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap}
+  .seglbl{font-weight:700;font-size:11px;background:#fff;border:2px solid #999;border-radius:12px;padding:0 6px;white-space:nowrap}
+  .hide-seg .seglbl{display:none}
+  #printmap,.printonly{display:none}
+  @media print{
+    body{background:#fff}.top-btns,.btns,.reset,#map,.note,.back-link{display:none!important}
+    header{padding:0 0 6px}.brand-logo{height:44px}.wrap{display:block;padding:0}.intro{padding:8px 0 0}
+    #printmap{display:block;width:100%;max-height:420px;object-fit:contain;border:1px solid #ccc;margin:6px 0 10px}
+    .printonly{display:block;font-size:11px;color:#666;margin-top:10px}
+    .stop{break-inside:avoid;border:1px solid #ccc;box-shadow:none}.stop img{height:90px}
+    .move{break-inside:avoid;min-height:20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12,100 L60,22 L108,100 Z" fill="#1c3a5e"/><path d="M60,22 L74,50 L46,50 Z" fill="#f4efe3"/></svg>
+    <span class="divider"></span>
+    <span class="brand-name">Epic<span class="accent"> Japan</span> Explorer</span>
+  </div>
+  <a class="back-link" href="kyoto.html">← Back to Kyoto</a>
+</header>
+
+<section class="intro">
+  <div class="eyebrow">MODEL COURSE</div>
+  <h1>Classic Kyoto One-Day Model Course<br><span style="font-size:.62em;font-weight:500">Perfect Kyoto in 11 Hours</span></h1>
+  <div class="meta">Day trip / 6:30 AM – 5:30 PM (about 11 hours) / Taxi, on foot and train</div>
+  <div class="tip">💡 You can also spread this over two days for a more relaxed pace.</div>
+  <div class="top-btns"><button id="pdf">📄 Save as PDF (Print)</button></div>
+  <img id="printmap" alt="Route map">
+</section>
+
+<div class="wrap">
+  <div id="list"></div>
+  <div id="map"><button class="reset" id="reset">Show all</button></div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const IMG='https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/26/';
+const S=[
+{t:"6:30 AM",e:"🚉",n:"Kyoto Station",d:["Head to the taxi stand"],ll:[34.9858, 135.7588],mv:["taxi", "Taxi (approx. 15 min)", "🚕15 min"]},
+{t:"7:00 AM",e:"⛩️",n:"Fushimi Inari Shrine",img:"26-view-fushimi.jpg",d:["Head shrine of the roughly 30,000 Inari shrines across Japan", "A spectacular shrine lined with some 10,000 torii gates", "From the crossroads halfway up the mountain, you can see all of Kyoto"],ll:[34.9671, 135.7727],mv:["taxi", "Taxi (approx. 20 min)", "🚕20 min"]},
+{t:"8:30 AM",e:"🛕",n:"Kiyomizu-dera Temple",img:"26-view-kiyomizu.jpg",d:["A temple said to have been founded in 778, famous for the Kiyomizu Stage", "Otowa Waterfall is known for blessings of academic success, love and longevity"],ll:[34.9949, 135.785],mv:["walk", "On foot (approx. 10 min)", "🚶10 min"]},
+{t:"10:00 AM",e:"🏮",n:"Sannenzaka & Ninenzaka Slopes",img:"26-view-ninenzaka.jpg",d:["Historic stone-paved slopes, so quintessentially Kyoto that they are often used for commercials and filming"],ll:[34.9981, 135.7807],mv:["walk", "On foot (approx. 5 min)", "🚶5 min"]},
+{t:"10:30 AM",e:"🛕",n:"Yasaka Koshindo Temple",img:"26-view-koshindo.jpg",d:["A temple whose grounds are decorated with colorful “kukuri-zaru” (bound monkey) charms"],ll:[34.9992, 135.7797],mv:["taxi", "Taxi (approx. 15 min)", "🚕15 min"]},
+{t:"11:30 AM",e:"🥢",n:"Nishiki Market",img:"26-view-nishiki.jpg",d:["A market with some 400 years of history, known as “Kyoto’s Kitchen”. Plenty of Kyoto street food to enjoy as you walk"],eat:"Lunch: eat your way through the market",ll:[35.005, 135.7646],mv:["taxi", "Taxi (approx. 10 min) or train (approx. 15 min)", "🚕10 min"]},
+{t:"12:30 PM",e:"🏯",n:"Nijo Castle",img:"26-view-nijojo.jpg",d:["A castle built by Tokugawa Ieyasu in 1603. Although the keep is gone, the magnificent Ninomaru Palace and beautiful gardens are the highlights"],ll:[35.0142, 135.748],mv:["taxi", "Taxi (approx. 15 min)", "🚕15 min"]},
+{t:"2:00 PM",e:"🛕",n:"Kinkaku-ji Temple",img:"26-view-kinkakuji.jpg",d:["The golden pavilion, covered in gold leaf, is reflected in Kyoko-chi Pond — a work of art in itself"],ll:[35.0394, 135.7292],mv:["taxi", "Taxi (approx. 25 min)", "🚕25 min"]},
+{t:"3:30 PM",e:"🌄",n:"Togetsukyo Bridge",img:"26-view-watatsuki.jpg",d:["An atmospheric bridge representing Kyoto, in harmony with the mountains and river of Arashiyama."],ll:[35.0094, 135.6779],mv:["walk", "On foot (approx. 10 min)", "🚶10 min"]},
+{t:"3:40 PM",e:"🛕",n:"Tenryuji Temple",img:"26-view-tenryuji.jpg",d:["A stunning garden that borrows the mountains of Arashiyama as its backdrop"],ll:[35.0158, 135.6738],mv:["walk", "On foot (approx. 10 min)", "🚶10 min"]},
+{t:"4:00 PM",e:"🎋",n:"Arashiyama Bamboo Grove",img:"26-view-bamboo.jpg",d:["A fantastical landscape created by bamboo soaring into the sky. Hugely popular with visitors"],ll:[35.0173, 135.6717],mv:["walk", "On foot (approx. 15 min)", "🚶15 min"]},
+{t:"5:00 PM",e:"🚉",n:"JR Saga-Arashiyama Station",d:[],ll:[35.0134, 135.6818],mv:["train", "Train (approx. 15 min)", "🚃15 min"]},
+{t:"5:30 PM",e:"🚉",n:"Kyoto Station",img:"26-food.kamo.jpg",d:["Enjoy Kyoto cuisine at the restaurant area in Kyoto Station!"],eat:"Dinner",ll:[34.9852, 135.7598]}
+];
+const COL={taxi:'#6b7b8c',walk:'#c0392b',train:'#f39800'};
+const list=document.getElementById('list');
+S.forEach((s,i)=>{
+ list.insertAdjacentHTML('beforeend','<div class="stop" id="st'+i+'" data-i="'+i+'">'+(s.img?'<img src="'+IMG+s.img+'" alt="'+s.n+'" onerror="this.style.display=\'none\'">':'')+'<div class="sb"><div class="num">'+(i+1)+'</div><div><div class="time">'+s.t+'</div><p class="name">'+s.e+' '+s.n+'</p>'+(s.d.length?'<p class="desc">'+s.d.join('<br>')+'</p>':'')+(s.eat?'<div class="eat">🍽 '+s.eat+'</div>':'')+'</div></div></div>');
+ if(s.mv)list.insertAdjacentHTML('beforeend','<div class="move">'+({taxi:'🚕',walk:'🚶',train:'🚃'})[s.mv[0]]+' '+s.mv[1]+'</div>');
+});
+const gm=(a,b)=>{const c=i=>S[i].ll[0]+','+S[i].ll[1];let w=[];for(let i=a+1;i<b;i++)w.push(c(i));return 'https://www.google.com/maps/dir/?api=1&origin='+c(a)+'&destination='+c(b)+(w.length?'&waypoints='+w.join('%7C'):'')+'&travelmode=transit'};
+list.insertAdjacentHTML('beforeend','<div class="btns"><a target="_blank" rel="noopener" href="'+gm(0,6)+'">Open the morning route in Google Maps (① → ⑥)</a><a target="_blank" rel="noopener" href="'+gm(6,12)+'">Open the afternoon route in Google Maps (⑦ → ⑬)</a></div><p class="note screen">※Lines connect the spots as a guide and are not actual routes. Please check directions in Google Maps. Map: GSI Japan tiles</p><p class="printonly">Perfect Kyoto in 11 Hours / Map: Geospatial Information Authority of Japan (GSI tiles) / Lines are a guide only</p>');
+
+const STYLE='https://gsi-cyberjapan.github.io/gsivectortile-mapbox-gl-js/pale.json';
+const RASTER={version:8,sources:{r:{type:'raster',tiles:['https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png'],tileSize:256,maxzoom:18}},layers:[{id:'r',type:'raster',source:'r'}]};
+const pts=S.map(s=>[s.ll[1],s.ll[0]]);
+const b=new maplibregl.LngLatBounds();pts.forEach(p=>b.extend(p));
+const FIT={padding:{top:60,bottom:60,left:70,right:110},duration:600};
+const mapEl=document.getElementById('map');
+const map=new maplibregl.Map({container:'map',style:STYLE,bounds:b,fitBoundsOptions:FIT,attributionControl:false,maxZoom:18,preserveDrawingBuffer:true,canvasContextAttributes:{preserveDrawingBuffer:true}});
+map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
+map.addControl(new maplibregl.AttributionControl({customAttribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">GSI Japan tiles</a>'}));
+window.addEventListener('load',()=>{map.resize();map.fitBounds(b,{...FIT,duration:0})});
+window.addEventListener('resize',()=>{map.resize()});
+let loaded=false,fell=false;
+map.on('error',()=>{if(!loaded&&!fell){fell=true;map.setStyle(RASTER)}});
+function decorate(){
+ try{map.getStyle().layers.forEach(l=>{if(l.type==='symbol'&&l.layout&&l.layout['icon-image'])map.setLayoutProperty(l.id,'icon-image',null)})}catch(e){}
+ if(map.getSource('route'))return;
+ const f=[];for(let i=0;i<S.length-1;i++)f.push({type:'Feature',properties:{m:S[i].mv[0]},geometry:{type:'LineString',coordinates:[pts[i],pts[i+1]]}});
+ map.addSource('route',{type:'geojson',data:{type:'FeatureCollection',features:f}});
+ const c=['match',['get','m'],'taxi',COL.taxi,'walk',COL.walk,COL.train];
+ map.addLayer({id:'r-solid',type:'line',source:'route',filter:['!=',['get','m'],'walk'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':c,'line-width':5,'line-opacity':.9}});
+ map.addLayer({id:'r-dash',type:'line',source:'route',filter:['==',['get','m'],'walk'],paint:{'line-color':c,'line-width':5,'line-dasharray':[1.2,1.2]}});
+}
+map.on('style.load',()=>{loaded=true;decorate()});
+for(let i=0;i<S.length-1;i++){
+ const el=document.createElement('div');el.className='seglbl';el.style.borderColor=COL[S[i].mv[0]];el.textContent=S[i].mv[2];
+ new maplibregl.Marker({element:el}).setLngLat([(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2]).addTo(map);
+}
+const tz=()=>mapEl.classList.toggle('hide-seg',map.getZoom()<12.2);
+map.on('zoom',tz);map.on('load',tz);tz();
+S.forEach((s,i)=>{
+ const el=document.createElement('div');el.className='pinw';el.innerHTML='<div class="pin">'+(i+1)+'</div><div class="pn">'+s.n+'</div>';
+ el.addEventListener('click',e=>{e.stopPropagation();sel(i,true)});
+ new maplibregl.Marker({element:el,anchor:'left',offset:[-14,0]}).setLngLat(pts[i]).addTo(map);
+});
+function mark(i){
+ document.querySelectorAll('.stop').forEach((e,j)=>e.classList.toggle('on',i===j));
+ document.querySelectorAll('.pin').forEach((e,j)=>e.classList.toggle('on',i===j));
+}
+function sel(i,scroll){mark(i);map.flyTo({center:pts[i],zoom:15,duration:600});if(scroll)document.getElementById('st'+i).scrollIntoView({behavior:'smooth',block:'nearest'})}
+document.querySelectorAll('.stop').forEach(e=>e.addEventListener('click',()=>sel(+e.dataset.i,false)));
+document.getElementById('reset').onclick=()=>{document.querySelectorAll('.stop,.pin').forEach(e=>e.classList.remove('on'));map.fitBounds(b,FIT)};
+// PDF (print): insert map snapshot, then open print dialog
+document.getElementById('pdf').onclick=async()=>{
+ await Promise.race([Promise.all([...document.querySelectorAll('.stop img')].map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r}))),new Promise(r=>setTimeout(r,5000))]);
+ try{
+  map.fitBounds(b,{...FIT,duration:0});
+  await Promise.race([new Promise(r=>map.once('idle',r)),new Promise(r=>setTimeout(r,3000))]);
+  const c=map.getCanvas(),o=document.createElement('canvas');o.width=c.width;o.height=c.height;
+  const x=o.getContext('2d');x.fillStyle='#ebe7df';x.fillRect(0,0,o.width,o.height);
+  await new Promise(r=>{map.once('render',()=>{x.drawImage(c,0,0);r()});map.triggerRepaint()});
+  const k=c.width/c.clientWidth;
+  x.textAlign='center';x.textBaseline='middle';
+  S.forEach((s,i)=>{const p=map.project(pts[i]);x.beginPath();x.arc(p.x*k,p.y*k,13*k,0,7);x.fillStyle='#c0392b';x.fill();x.lineWidth=3*k;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='bold '+(13*k)+'px sans-serif';x.fillText(i+1,p.x*k,p.y*k+k)});
+  document.getElementById('printmap').src=o.toDataURL('image/jpeg',.9);
+ }catch(e){}
+ setTimeout(()=>window.print(),300);
+};
+</script>
+</body>
+</html>
