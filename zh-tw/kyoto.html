@@ -1195,6 +1195,7 @@
       <div class="d-nick">必做的3大體驗</div>
       <ul class="d-extra-list"><li><b>1. 欣賞金閣寺(金色樓閣)的金碧輝煌</b>驚嘆於金閣寺,日本最具代表性的禪寺之一,上兩層完全覆蓋著璀璨的金箔。金閣寺位於如鏡的池塘旁,池水倒映出閃耀的外觀與周圍的松樹和修剪整齊的庭園,無論哪個季節都令人難忘。</li><li><b>2. 從清水寺的木造舞台飽覽全城景色</b>造訪清水寺,創建於778年、坐落於音羽山上的古老佛寺。走上著名的大型木造舞台——完全不用釘子建成——飽覽京都令人屏息的景色,尤其在春季櫻花或秋季楓葉的襯托下更加迷人。</li><li><b>3. 漫步歷史悠久的東山傳統京都街道</b>沿著東山氣氛十足的石板小巷,彷彿回到過去。漫步在保存完好的二年坂與三年坂步行坡道,兩旁是傳統木造茶屋、工藝品店與咖啡廳,通往八坂塔雄偉的五重塔剪影。</li></ul>
       <a class="course-banner" href="kyoto-course.html"><img src="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner_tw.jpg" alt="京都一日經典模範行程 — 在地圖上查看行程"></a>
+      <a class="course-banner" href="amanohashidate-ine-course.html"><img src="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotoseacoursebanner_tw.jpg" alt="天橋立・伊根,前往海之京都 — 在地圖上查看行程"></a>
       <a class="area-guide-link" href="kyoto-areas.html">查看京都府各地區導覽 →</a>
       <div class="d-pop">人口:250萬(約)</div>
       
@@ -2860,7 +2861,8 @@ function seasonalGuideHtml(code){
 
 /* Prefectures with a dedicated "by area" sub-page (real boundary map + named
    destinations within the prefecture). Empty/undefined for a code = no link shown. */
-const COURSE_BANNERS = {26:{href:'kyoto-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner_tw.jpg',alt:'京都一日經典模範行程 — 在地圖上查看行程'}};
+const COURSE_BANNERS = {26:{href:'kyoto-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner_tw.jpg',alt:'京都一日經典模範行程 — 在地圖上查看行程'},29:{href:'nara-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/naracoursebanner_tw.jpg',alt:'奈良一日經典模範行程 — 在地圖上查看行程'}};
+const COURSE_BANNERS2 = {26:{href:'amanohashidate-ine-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotoseacoursebanner_tw.jpg',alt:'天橋立・伊根,前往海之京都 — 在地圖上查看行程'}};
 const AREA_GUIDE_PAGES = {
   1: 'hokkaido-areas.html', 2: 'aomori-areas.html', 3: 'iwate-areas.html', 4: 'miyagi-areas.html',
   5: 'akita-areas.html', 6: 'yamagata-areas.html', 7: 'fukushima-areas.html',
@@ -3717,6 +3719,7 @@ function renderDetail(row){
       <div class="d-intro">${row[FIELD.intro]}</div>
       ${prefExtraHtml(row[FIELD.code])}
       ${COURSE_BANNERS[row[FIELD.code]] ? `<a class="course-banner" href="${COURSE_BANNERS[row[FIELD.code]].href}"><img src="${COURSE_BANNERS[row[FIELD.code]].img}" alt="${COURSE_BANNERS[row[FIELD.code]].alt}"></a>` : ''}
+      ${COURSE_BANNERS2[row[FIELD.code]] ? `<a class="course-banner" href="${COURSE_BANNERS2[row[FIELD.code]].href}"><img src="${COURSE_BANNERS2[row[FIELD.code]].img}" alt="${COURSE_BANNERS2[row[FIELD.code]].alt}"></a>` : ''}
       ${AREA_GUIDE_PAGES[row[FIELD.code]] ? `<a class="area-guide-link" href="${AREA_GUIDE_PAGES[row[FIELD.code]]}">查看${ZH_NAMES[row[FIELD.code]]}各地區導覽 →</a>` : ''}
       <div class="d-pop">人口:${row[FIELD.pop]}(約)</div>
       ${buildShareWidget(

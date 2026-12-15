@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天橋立・伊根一日模範行程(海之京都) | Epic Japan Explorer</title>
+<meta name="description" content="巡遊天橋立View Land、籠神社、眞名井神社、伊根舟屋、向井酒造與海上計程船的「海之京都」一日模範行程。地圖上一目了然景點位置與交通方式,也可儲存為PDF。">
+<link rel="canonical" href="https://epicjapanexplorer.com/zh-tw/amanohashidate-ine-course.html">
+<link rel="alternate" hreflang="en" href="https://epicjapanexplorer.com/amanohashidate-ine-course.html">
+<link rel="alternate" hreflang="ja" href="https://epicjapanexplorer.com/jp/amanohashidate-ine-course.html">
+<link rel="alternate" hreflang="zh-TW" href="https://epicjapanexplorer.com/zh-tw/amanohashidate-ine-course.html">
+<link rel="alternate" hreflang="ko" href="https://epicjapanexplorer.com/ko/amanohashidate-ine-course.html">
+<link rel="alternate" hreflang="x-default" href="https://epicjapanexplorer.com/amanohashidate-ine-course.html">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --washi:#fafafa; --washi-deep:#f0eeec; --sumi:#2d3748; --aiiro:#1a365d; --aiiro-deep:#0f2340;
+    --shu:#c53030; --shu-deep:#9b2c2c; --gold:#ecc94b; --line:#e2e8f0; --radius:2px;
+    --font-display:'Noto Serif TC', serif; --font-body:'Noto Sans TC', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--washi);color:var(--sumi);font-family:var(--font-body);line-height:1.7;}
+  a{color:inherit;}
+  header{padding:40px 6vw 28px;border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:16px;margin-bottom:4px;}
+  .brand .mark{width:34px;height:34px;min-width:34px;flex:none;display:block;}
+  .brand .divider{width:1px;height:26px;background:var(--line);flex:none;}
+  .brand-name{font-family:var(--font-display);font-weight:700;font-size:clamp(20px,3.6vw,26px);color:var(--shu);line-height:1.1;}
+  .brand-name .accent{color:var(--aiiro-deep);}
+  .back-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;font-weight:700;color:var(--aiiro-deep);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;}
+  .back-link:hover{color:var(--shu);border-color:var(--shu);}
+  .intro{max-width:1200px;margin:0 auto;padding:32px 6vw 8px;}
+  .eyebrow{font-size:12px;letter-spacing:.12em;color:#b7791f;font-weight:700;margin-bottom:8px;}
+  h1{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,4.6vw,38px);color:var(--aiiro-deep);margin:0 0 8px;}
+  .meta{font-size:14px;color:#5a5f5f;}
+  .tip{margin-top:12px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);padding:8px 12px;font-size:13.5px;}
+  .top-btns{margin-top:14px}
+  .top-btns button{border:1px solid var(--shu);background:#fff;color:var(--shu);font-weight:700;border-radius:var(--radius);padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+  .top-btns button:hover{background:var(--shu);color:#fff}
+  .wrap{max-width:1200px;margin:0 auto;padding:16px 6vw 70px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;align-items:start}
+  #map{height:calc(100vh - 24px);max-height:760px;border-radius:var(--radius);border:1px solid var(--line);background:#e8e4dc;position:sticky;top:12px;overflow:hidden;z-index:0}
+  .reset{z-index:5;position:absolute;right:10px;top:10px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:6px 10px;font-size:13px;cursor:pointer;color:var(--sumi);font-family:inherit}
+  @media(max-width:800px){.wrap{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 0 60px}.intro{padding-bottom:12px}#map{order:-1;height:36vh;position:sticky;top:0;z-index:10;max-height:none;border-radius:0;border-width:0 0 1px}#list{padding:0 4vw}.btns,.note{margin-left:0}}
+  .stop{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;scroll-margin-top:38vh;transition:box-shadow .2s}
+  .stop.on{box-shadow:0 0 0 2px var(--shu)}
+  .stop img{display:block;width:100%;height:150px;object-fit:cover;background:var(--washi-deep)}
+  .sb{padding:12px 16px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+  .num{width:30px;height:30px;border-radius:50%;background:var(--aiiro-deep);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .stop.on .num{background:var(--shu)}
+  .time{font-size:12.5px;color:var(--shu);font-weight:700;letter-spacing:.04em}
+  .name{font-family:var(--font-display);font-size:19px;font-weight:700;margin:0;color:var(--aiiro-deep)}
+  .desc{font-size:14px;margin:4px 0 0;color:#33372f}
+  .eat{margin-top:8px;background:#fdf3f1;border-left:3px solid var(--shu);padding:4px 10px;font-size:13px}
+  .move{margin:4px 0 4px 16px;padding-left:22px;border-left:3px dotted var(--shu);font-size:13px;color:#5a5f5f;min-height:30px;display:flex;align-items:center}
+  .btns{margin-top:16px;display:grid;gap:8px}
+  .btns a{display:block;text-align:center;padding:12px;border-radius:var(--radius);background:var(--shu);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+  .btns a:hover{background:var(--shu-deep)}
+  .note{color:#8a8f8f;font-size:12px;margin-top:12px}
+  .pinw{display:flex;align-items:center;gap:6px;cursor:pointer}
+  .pin{width:28px;height:28px;border-radius:50%;background:var(--shu);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.45);font-size:13px}
+  .pin.on{background:#111;transform:scale(1.2)}
+  .pn{font-weight:700;font-size:13px;background:#fff;padding:1px 7px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap}
+  .seglbl{font-weight:700;font-size:11px;background:#fff;border:2px solid #999;border-radius:12px;padding:0 6px;white-space:nowrap}
+  .hide-seg .seglbl{display:none}
+  #printmap,.printonly{display:none}
+  @media print{
+    body{background:#fff}.top-btns,.btns,.reset,#map,.note,.back-link{display:none!important}
+    header{padding:0 0 6px}.brand-logo{height:44px}.wrap{display:block;padding:0}.intro{padding:8px 0 0}
+    #printmap{display:block;width:100%;max-height:420px;object-fit:contain;border:1px solid #ccc;margin:6px 0 10px}
+    .printonly{display:block;font-size:11px;color:#666;margin-top:10px}
+    .stop{break-inside:avoid;border:1px solid #ccc;box-shadow:none}.stop img{height:90px}
+    .move{break-inside:avoid;min-height:20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12,100 L60,22 L108,100 Z" fill="#1c3a5e"/><path d="M60,22 L74,50 L46,50 Z" fill="#f4efe3"/></svg>
+    <span class="divider"></span>
+    <span class="brand-name">Epic<span class="accent">Japan</span>Explorer</span>
+  </div>
+  <a class="back-link" href="kyoto.html">← 返回京都</a>
+</header>
+
+<section class="intro">
+  <div class="eyebrow">模範行程</div>
+  <h1>天橋立・伊根一日模範行程<br><span style="font-size:.62em;font-weight:500">絕景與古社,前往與海共生的舟屋小鎮</span></h1>
+  <div class="meta">天橋立車站出發與抵達 ／ 8:00〜17:30 ／ 步行・巴士・腳踏車</div>
+  <div class="tip">💡 從京都到天橋立約需2小時。建議前一晚先住在天橋立,或在天橋立或伊根住一晚。</div>
+  <div class="top-btns"><button id="pdf">📄 儲存為PDF(列印)</button></div>
+  <img id="printmap" alt="路線地圖">
+</section>
+
+<div class="wrap">
+  <div id="list"></div>
+  <div id="map"><button class="reset" id="reset">查看全部</button></div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const IMG='https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/';
+const imgUrl=f=>IMG+f.slice(0,2)+'/'+f;
+const S=[
+{t:"8:00",e:"🛕",n:"智恩寺",img:"26-view-chionji.jpg",d:["以「三個臭皮匠,勝過一個諸葛亮」(三人寄れば文殊の知恵)聞名,可祈求學業成就與智慧的寺院"],ll:[35.5595, 135.1855],mv:["walk", "步行(約15分鐘)", "🚶15分"]},
+{t:"9:00",e:"🎡",n:"天橋立 View Land",img:"26-view-amanoamusement.jpg",d:["可從展望台一覽天橋立的人氣景點", "從胯下倒著看的「胯下賞景」,天橋立宛如架在天空的橋樑"],ll:[35.554, 135.1865],mv:["walk", "步行(約10分鐘)", "🚶10分"]},
+{t:"9:50",e:"🚏",n:"天橋立車站前 巴士站",img:"26-view-amanobus.jpg",d:["有一般巴士與快速巴士,但班次不多,請事先確認時刻"],ll:[35.5578, 135.1827],mv:["bus", "巴士(約50分鐘)", "🚌50分", [[35.5599359, 135.1773351], [35.55334683, 135.15984862], [35.56318825, 135.15295507], [35.5734964, 135.16467672], [35.5788917, 135.18514302], [35.5897937, 135.2076455], [35.6085932, 135.2261045], [35.626594, 135.2459151], [35.6494933, 135.2534087], [35.6620089, 135.2640256], [35.669, 135.274], [35.679, 135.283]]]},
+{t:"10:40",e:"ℹ️",n:"伊根町觀光服務處",img:"26-view-inekanko.jpg",d:["確認回程的巴士站位置與發車時間", "在眼前的港口拍攝舟屋等風景", "附近也零星分布著幾間可參觀的舟屋"],ll:[35.6733, 135.2877],mv:["walk", "步行(約5分鐘)", "🚶5分"]},
+{t:"11:00",e:"🍶",n:"向井酒造",img:"26-view-mukaishuzo.jpg",d:["創業於1754年,位於伊根舟屋林立的海邊的老字號酒造", "使用古代米釀造的紅色日本酒「伊根滿開」廣受歡迎"],ll:[35.6745, 135.2885],mv:["walk", "步行(約10分鐘)", "🚶10分"]},
+{t:"12:00",e:"🐟",n:"舟屋日和",img:"26-view-funayabiyori.jpg",d:["可一邊欣賞海景一邊享用餐點、度過咖啡時光的複合商業設施", "推薦享用海鮮料理"],eat:"午餐",ll:[35.6726, 135.289],mv:["walk", "步行(約15分鐘)", "🚶15分"]},
+{t:"13:00",e:"🛍️",n:"道之驛 舟屋之里伊根",img:"26-view-inemichinoeki.jpg",d:["設有餐廳與伴手禮店的商業設施。位於山丘上,可一覽伊根灣"],ll:[35.6769, 135.2839],mv:["walk", "步行(約15分鐘)", "🚶15分"]},
+{t:"14:00",e:"🛥️",n:"海上計程船",img:"26-view-inecruise.jpg",d:["搭乘約30分鐘的遊船,從伊根灣欣賞舟屋"],ll:[35.6777, 135.2843],mv:["walk", "步行(約5分鐘)", "🚶5分"]},
+{t:"14:42",e:"🚏",n:"伊根巴士站",d:["在「天橋立元伊勢籠神社」巴士站下車。位於天橋立的另一側"],ll:[35.6752, 135.2877],mv:["bus", "巴士(約40分鐘)", "🚌40分", [[35.679, 135.283], [35.669, 135.274], [35.6620089, 135.2640256], [35.6494933, 135.2534087], [35.626594, 135.2459151], [35.6085932, 135.2261045], [35.5897937, 135.2076455]]]},
+{t:"15:20",e:"⛩️",n:"元伊勢 籠神社",img:"26-view-motoise.jpg",d:["相傳伊勢神宮的神明遷往現在的伊勢之前曾供奉於此,是格式崇高的古老神社"],ll:[35.5828, 135.1967],mv:["walk", "步行(約15分鐘)", "🚶15分"]},
+{t:"15:40",e:"⛩️",n:"眞名井神社",img:"26-view-manai.jpg",d:["籠神社的奧宮,自古以來便是與水及神祕信仰相關的聖地"],ll:[35.5865, 135.1985],mv:["walk", "步行(約15分鐘)", "🚶15分"]},
+{t:"16:10",e:"🚲",n:"一之宮站(觀光船碼頭)",img:"26-view-ichonomiya.jpg",d:["租借腳踏車騎過天橋立。累了可改搭渡輪", "渡輪碼頭的腳踏車租借店可在天橋立對岸還車"],ll:[35.5812, 135.1952],mv:["bike", "腳踏車(約15分鐘)", "🚲15分", [[35.58, 135.1962], [35.5771692, 135.1979253], [35.571, 135.194]]]},
+{t:"16:25",e:"⛩️",n:"天橋立神社",img:"26-view-amanohasidate.jpg",d:["位於天橋立之中的小神社", "附近還有「磯清水」,是四周被海環繞卻不含鹽分的神奇井水"],ll:[35.565, 135.189],mv:["bike", "腳踏車(約10分鐘)", "🚲10分", [[35.5618, 135.1868]]]},
+{t:"17:30",e:"🚉",n:"天橋立車站",d:["返回京都可搭高速巴士或電車。特急電車班次不多,但也有行駛"],ll:[35.5577, 135.1829]}
+];
+const COL={taxi:'#6b7b8c',walk:'#c0392b',train:'#f39800',bus:'#2f855a',bike:'#7b4fa3'};
+const list=document.getElementById('list');
+S.forEach((s,i)=>{
+ list.insertAdjacentHTML('beforeend','<div class="stop" id="st'+i+'" data-i="'+i+'">'+(s.img?'<img src="'+imgUrl(s.img)+'" alt="'+s.n+'" onerror="this.style.display=\'none\'">':'')+'<div class="sb"><div class="num">'+(i+1)+'</div><div><div class="time">'+s.t+'</div><p class="name">'+s.e+' '+s.n+'</p>'+(s.d.length?'<p class="desc">'+s.d.join('<br>')+'</p>':'')+(s.eat?'<div class="eat">🍽 '+s.eat+'</div>':'')+'</div></div></div>');
+ if(s.mv)list.insertAdjacentHTML('beforeend','<div class="move">'+({taxi:'🚕',walk:'🚶',train:'🚃',bus:'🚌',bike:'🚲'})[s.mv[0]]+' '+s.mv[1]+'</div>');
+});
+const gm=(a,b)=>{const c=i=>S[i].ll[0]+','+S[i].ll[1];let w=[];for(let i=a+1;i<b;i++)w.push(c(i));return 'https://www.google.com/maps/dir/?api=1&origin='+c(a)+'&destination='+c(b)+(w.length?'&waypoints='+w.join('%7C'):'')+'&travelmode=transit'};
+list.insertAdjacentHTML('beforeend','<div class="btns"><a target="_blank" rel="noopener" href="'+gm(0,7)+'">在Google地圖開啟上午路線(① → ⑧)</a><a target="_blank" rel="noopener" href="'+gm(7,13)+'">在Google地圖開啟下午路線(⑧ → ⑭)</a></div><p class="note screen">※線條只是連結各景點的參考,並非實際路線。詳細路線請以Google地圖確認。地圖:地理院地圖(GSI)</p><p class="printonly">天橋立・伊根一日模範行程 ／ 地圖:日本國土地理院(地理院地圖) ／ 線條僅供參考</p>');
+
+const STYLE='https://gsi-cyberjapan.github.io/gsivectortile-mapbox-gl-js/pale.json';
+const RASTER={version:8,sources:{r:{type:'raster',tiles:['https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png'],tileSize:256,maxzoom:18}},layers:[{id:'r',type:'raster',source:'r'}]};
+const pts=S.map(s=>[s.ll[1],s.ll[0]]);
+const b=new maplibregl.LngLatBounds();pts.forEach(p=>b.extend(p));S.forEach(s=>{if(s.mv&&s.mv[3])s.mv[3].forEach(v=>b.extend([v[1],v[0]]))});const pl=i=>[pts[i],...((S[i].mv&&S[i].mv[3])||[]).map(v=>[v[1],v[0]]),pts[i+1]];const midp=i=>{const p=pl(i);const d=[];let t=0;for(let k=0;k<p.length-1;k++){t+=Math.hypot(p[k+1][0]-p[k][0],p[k+1][1]-p[k][1]);d.push(t)}let h=t/2,k=0;while(k<d.length-1&&d[k]<h)k++;const a=k?d[k-1]:0,r=(h-a)/((d[k]-a)||1);return [p[k][0]+(p[k+1][0]-p[k][0])*r,p[k][1]+(p[k+1][1]-p[k][1])*r]};
+const FIT={padding:{top:60,bottom:60,left:70,right:110},duration:600};
+const mapEl=document.getElementById('map');
+const map=new maplibregl.Map({container:'map',style:STYLE,bounds:b,fitBoundsOptions:FIT,attributionControl:false,maxZoom:18,preserveDrawingBuffer:true,canvasContextAttributes:{preserveDrawingBuffer:true}});
+map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
+map.addControl(new maplibregl.AttributionControl({customAttribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院地圖</a>'}));
+window.addEventListener('load',()=>{map.resize();map.fitBounds(b,{...FIT,duration:0})});
+window.addEventListener('resize',()=>{map.resize()});
+let loaded=false,fell=false;
+map.on('error',()=>{if(!loaded&&!fell){fell=true;map.setStyle(RASTER)}});
+function decorate(){
+ try{map.getStyle().layers.forEach(l=>{if(l.type==='symbol'&&l.layout&&l.layout['icon-image'])map.setLayoutProperty(l.id,'icon-image',null)})}catch(e){}
+ if(map.getSource('route'))return;
+ const f=[];for(let i=0;i<S.length-1;i++)f.push({type:'Feature',properties:{m:S[i].mv[0]},geometry:{type:'LineString',coordinates:pl(i)}});
+ map.addSource('route',{type:'geojson',data:{type:'FeatureCollection',features:f}});
+ const c=['match',['get','m'],'taxi',COL.taxi,'walk',COL.walk,'bus',COL.bus,'bike',COL.bike,COL.train];
+ map.addLayer({id:'r-solid',type:'line',source:'route',filter:['!=',['get','m'],'walk'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':c,'line-width':5,'line-opacity':.9}});
+ map.addLayer({id:'r-dash',type:'line',source:'route',filter:['==',['get','m'],'walk'],paint:{'line-color':c,'line-width':5,'line-dasharray':[1.2,1.2]}});
+}
+map.on('style.load',()=>{loaded=true;decorate()});
+for(let i=0;i<S.length-1;i++){
+ const el=document.createElement('div');el.className='seglbl';el.style.borderColor=COL[S[i].mv[0]];el.textContent=S[i].mv[2];
+ new maplibregl.Marker({element:el}).setLngLat(midp(i)).addTo(map);
+}
+const tz=()=>mapEl.classList.toggle('hide-seg',map.getZoom()<12.2);
+map.on('zoom',tz);map.on('load',tz);tz();
+S.forEach((s,i)=>{
+ const el=document.createElement('div');el.className='pinw';el.innerHTML='<div class="pin">'+(i+1)+'</div><div class="pn">'+s.n+'</div>';
+ el.addEventListener('click',e=>{e.stopPropagation();sel(i,true)});
+ new maplibregl.Marker({element:el,anchor:'left',offset:[-14,0]}).setLngLat(pts[i]).addTo(map);
+});
+function mark(i){
+ document.querySelectorAll('.stop').forEach((e,j)=>e.classList.toggle('on',i===j));
+ document.querySelectorAll('.pin').forEach((e,j)=>e.classList.toggle('on',i===j));
+}
+function sel(i,scroll){mark(i);map.flyTo({center:pts[i],zoom:15,duration:600});if(scroll)document.getElementById('st'+i).scrollIntoView({behavior:'smooth',block:'nearest'})}
+document.querySelectorAll('.stop').forEach(e=>e.addEventListener('click',()=>sel(+e.dataset.i,false)));
+document.getElementById('reset').onclick=()=>{document.querySelectorAll('.stop,.pin').forEach(e=>e.classList.remove('on'));map.fitBounds(b,FIT)};
+// PDF (print): insert map snapshot, then open print dialog
+document.getElementById('pdf').onclick=async()=>{
+ await Promise.race([Promise.all([...document.querySelectorAll('.stop img')].map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r}))),new Promise(r=>setTimeout(r,5000))]);
+ try{
+  map.fitBounds(b,{...FIT,duration:0});
+  await Promise.race([new Promise(r=>map.once('idle',r)),new Promise(r=>setTimeout(r,3000))]);
+  const c=map.getCanvas(),o=document.createElement('canvas');o.width=c.width;o.height=c.height;
+  const x=o.getContext('2d');x.fillStyle='#ebe7df';x.fillRect(0,0,o.width,o.height);
+  await new Promise(r=>{map.once('render',()=>{x.drawImage(c,0,0);r()});map.triggerRepaint()});
+  const k=c.width/c.clientWidth;
+  x.textAlign='center';x.textBaseline='middle';
+  S.forEach((s,i)=>{const p=map.project(pts[i]);x.beginPath();x.arc(p.x*k,p.y*k,13*k,0,7);x.fillStyle='#c0392b';x.fill();x.lineWidth=3*k;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='bold '+(13*k)+'px sans-serif';x.fillText(i+1,p.x*k,p.y*k+k)});
+  document.getElementById('printmap').src=o.toDataURL('image/jpeg',.9);
+ }catch(e){}
+ setTimeout(()=>window.print(),300);
+};
+</script>
+</body>
+</html>
