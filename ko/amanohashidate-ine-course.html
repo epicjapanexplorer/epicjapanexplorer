@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아마노하시다테·이네 하루 모델 코스(바다의 교토) | Epic Japan Explorer</title>
+<meta name="description" content="아마노하시다테 뷰랜드, 고노 신사, 마나이 신사, 이네의 후나야, 무카이 주조, 해상 택시를 도는 ‘바다의 교토’ 하루 모델 코스. 지도로 위치와 이동 수단을 한눈에 보고 PDF로 저장할 수 있습니다.">
+<link rel="canonical" href="https://epicjapanexplorer.com/ko/amanohashidate-ine-course.html">
+<link rel="alternate" hreflang="en" href="https://epicjapanexplorer.com/amanohashidate-ine-course.html">
+<link rel="alternate" hreflang="ja" href="https://epicjapanexplorer.com/jp/amanohashidate-ine-course.html">
+<link rel="alternate" hreflang="zh-TW" href="https://epicjapanexplorer.com/zh-tw/amanohashidate-ine-course.html">
+<link rel="alternate" hreflang="ko" href="https://epicjapanexplorer.com/ko/amanohashidate-ine-course.html">
+<link rel="alternate" hreflang="x-default" href="https://epicjapanexplorer.com/amanohashidate-ine-course.html">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --washi:#fafafa; --washi-deep:#f0eeec; --sumi:#2d3748; --aiiro:#1a365d; --aiiro-deep:#0f2340;
+    --shu:#c53030; --shu-deep:#9b2c2c; --gold:#ecc94b; --line:#e2e8f0; --radius:2px;
+    --font-display:'Noto Serif KR', serif; --font-body:'Noto Sans KR', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--washi);color:var(--sumi);font-family:var(--font-body);line-height:1.7;}
+  a{color:inherit;}
+  header{padding:40px 6vw 28px;border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:16px;margin-bottom:4px;}
+  .brand .mark{width:34px;height:34px;min-width:34px;flex:none;display:block;}
+  .brand .divider{width:1px;height:26px;background:var(--line);flex:none;}
+  .brand-name{font-family:var(--font-display);font-weight:700;font-size:clamp(20px,3.6vw,26px);color:var(--shu);line-height:1.1;}
+  .brand-name .accent{color:var(--aiiro-deep);}
+  .back-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;font-weight:700;color:var(--aiiro-deep);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;}
+  .back-link:hover{color:var(--shu);border-color:var(--shu);}
+  .intro{max-width:1200px;margin:0 auto;padding:32px 6vw 8px;}
+  .eyebrow{font-size:12px;letter-spacing:.12em;color:#b7791f;font-weight:700;margin-bottom:8px;}
+  h1{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,4.6vw,38px);color:var(--aiiro-deep);margin:0 0 8px;}
+  .meta{font-size:14px;color:#5a5f5f;}
+  .tip{margin-top:12px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);padding:8px 12px;font-size:13.5px;}
+  .top-btns{margin-top:14px}
+  .top-btns button{border:1px solid var(--shu);background:#fff;color:var(--shu);font-weight:700;border-radius:var(--radius);padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+  .top-btns button:hover{background:var(--shu);color:#fff}
+  .wrap{max-width:1200px;margin:0 auto;padding:16px 6vw 70px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;align-items:start}
+  #map{height:calc(100vh - 24px);max-height:760px;border-radius:var(--radius);border:1px solid var(--line);background:#e8e4dc;position:sticky;top:12px;overflow:hidden;z-index:0}
+  .reset{z-index:5;position:absolute;right:10px;top:10px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:6px 10px;font-size:13px;cursor:pointer;color:var(--sumi);font-family:inherit}
+  @media(max-width:800px){.wrap{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 0 60px}.intro{padding-bottom:12px}#map{order:-1;height:36vh;position:sticky;top:0;z-index:10;max-height:none;border-radius:0;border-width:0 0 1px}#list{padding:0 4vw}.btns,.note{margin-left:0}}
+  .stop{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;scroll-margin-top:38vh;transition:box-shadow .2s}
+  .stop.on{box-shadow:0 0 0 2px var(--shu)}
+  .stop img{display:block;width:100%;height:150px;object-fit:cover;background:var(--washi-deep)}
+  .sb{padding:12px 16px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+  .num{width:30px;height:30px;border-radius:50%;background:var(--aiiro-deep);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .stop.on .num{background:var(--shu)}
+  .time{font-size:12.5px;color:var(--shu);font-weight:700;letter-spacing:.04em}
+  .name{font-family:var(--font-display);font-size:19px;font-weight:700;margin:0;color:var(--aiiro-deep)}
+  .desc{font-size:14px;margin:4px 0 0;color:#33372f}
+  .eat{margin-top:8px;background:#fdf3f1;border-left:3px solid var(--shu);padding:4px 10px;font-size:13px}
+  .move{margin:4px 0 4px 16px;padding-left:22px;border-left:3px dotted var(--shu);font-size:13px;color:#5a5f5f;min-height:30px;display:flex;align-items:center}
+  .btns{margin-top:16px;display:grid;gap:8px}
+  .btns a{display:block;text-align:center;padding:12px;border-radius:var(--radius);background:var(--shu);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+  .btns a:hover{background:var(--shu-deep)}
+  .note{color:#8a8f8f;font-size:12px;margin-top:12px}
+  .pinw{display:flex;align-items:center;gap:6px;cursor:pointer}
+  .pin{width:28px;height:28px;border-radius:50%;background:var(--shu);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.45);font-size:13px}
+  .pin.on{background:#111;transform:scale(1.2)}
+  .pn{font-weight:700;font-size:13px;background:#fff;padding:1px 7px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap}
+  .seglbl{font-weight:700;font-size:11px;background:#fff;border:2px solid #999;border-radius:12px;padding:0 6px;white-space:nowrap}
+  .hide-seg .seglbl{display:none}
+  #printmap,.printonly{display:none}
+  @media print{
+    body{background:#fff}.top-btns,.btns,.reset,#map,.note,.back-link{display:none!important}
+    header{padding:0 0 6px}.brand-logo{height:44px}.wrap{display:block;padding:0}.intro{padding:8px 0 0}
+    #printmap{display:block;width:100%;max-height:420px;object-fit:contain;border:1px solid #ccc;margin:6px 0 10px}
+    .printonly{display:block;font-size:11px;color:#666;margin-top:10px}
+    .stop{break-inside:avoid;border:1px solid #ccc;box-shadow:none}.stop img{height:90px}
+    .move{break-inside:avoid;min-height:20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12,100 L60,22 L108,100 Z" fill="#1c3a5e"/><path d="M60,22 L74,50 L46,50 Z" fill="#f4efe3"/></svg>
+    <span class="divider"></span>
+    <span class="brand-name">Epic<span class="accent">Japan</span>Explorer</span>
+  </div>
+  <a class="back-link" href="kyoto.html">← 교토로 돌아가기</a>
+</header>
+
+<section class="intro">
+  <div class="eyebrow">모델 코스</div>
+  <h1>아마노하시다테·이네 하루 모델 코스<br><span style="font-size:.62em;font-weight:500">절경과 고사, 바다와 함께 살아가는 후나야 마을로</span></h1>
+  <div class="meta">아마노하시다테역 출발·도착 ／ 8:00~17:30 ／ 도보·버스·자전거</div>
+  <div class="tip">💡 교토에서 아마노하시다테까지는 약 2시간 걸립니다. 아마노하시다테에서 전날 숙박하거나, 아마노하시다테 또는 이네에서 1박하는 것을 추천합니다.</div>
+  <div class="top-btns"><button id="pdf">📄 PDF로 저장(인쇄)</button></div>
+  <img id="printmap" alt="경로 지도">
+</section>
+
+<div class="wrap">
+  <div id="list"></div>
+  <div id="map"><button class="reset" id="reset">전체 보기</button></div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const IMG='https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/';
+const imgUrl=f=>IMG+f.slice(0,2)+'/'+f;
+const S=[
+{t:"8:00",e:"🛕",n:"지온지",img:"26-view-chionji.jpg",d:["‘세 사람이 모이면 문수의 지혜’라는 말로 유명한, 학업 성취와 지혜를 내려 주는 사찰"],ll:[35.5595, 135.1855],mv:["walk", "도보(약 15분)", "🚶15분"]},
+{t:"9:00",e:"🎡",n:"아마노하시다테 뷰랜드",img:"26-view-amanoamusement.jpg",d:["전망대에서 아마노하시다테를 한눈에 볼 수 있는 인기 명소", "가랑이 사이로 거꾸로 바라보는 ‘마타노조키’로 보면 아마노하시다테가 하늘에 걸린 다리처럼 보입니다"],ll:[35.554, 135.1865],mv:["walk", "도보(약 10분)", "🚶10분"]},
+{t:"9:50",e:"🚏",n:"아마노하시다테역 앞 버스 정류장",img:"26-view-amanobus.jpg",d:["일반 버스와 급행 버스 등이 있지만 운행 편수가 적으니 미리 확인하세요"],ll:[35.5578, 135.1827],mv:["bus", "버스(약 50분)", "🚌50분", [[35.5599359, 135.1773351], [35.55334683, 135.15984862], [35.56318825, 135.15295507], [35.5734964, 135.16467672], [35.5788917, 135.18514302], [35.5897937, 135.2076455], [35.6085932, 135.2261045], [35.626594, 135.2459151], [35.6494933, 135.2534087], [35.6620089, 135.2640256], [35.669, 135.274], [35.679, 135.283]]]},
+{t:"10:40",e:"ℹ️",n:"이네초 관광 안내소",img:"26-view-inekanko.jpg",d:["돌아오는 버스 정류장 위치와 버스 시간을 확인", "눈앞의 항구에서 후나야 등을 촬영", "견학할 수 있는 후나야도 몇 곳 흩어져 있습니다"],ll:[35.6733, 135.2877],mv:["walk", "도보(약 5분)", "🚶5분"]},
+{t:"11:00",e:"🍶",n:"무카이 주조",img:"26-view-mukaishuzo.jpg",d:["1754년 창업, 이네의 후나야가 늘어선 바닷가에 있는 유서 깊은 양조장", "고대미로 빚은 붉은 청주 ‘이네 만카이’가 인기"],ll:[35.6745, 135.2885],mv:["walk", "도보(약 10분)", "🚶10분"]},
+{t:"12:00",e:"🐟",n:"후나야 비요리",img:"26-view-funayabiyori.jpg",d:["바다를 바라보며 식사와 카페 타임을 즐길 수 있는 복합 상업 시설", "해산물 식사를 추천합니다"],eat:"점심",ll:[35.6726, 135.289],mv:["walk", "도보(약 15분)", "🚶15분"]},
+{t:"13:00",e:"🛍️",n:"미치노에키 후나야노사토 이네",img:"26-view-inemichinoeki.jpg",d:["레스토랑과 기념품 가게가 있는 상업 시설. 언덕 위에 있어 이네만이 한눈에 내려다보입니다"],ll:[35.6769, 135.2839],mv:["walk", "도보(약 15분)", "🚶15분"]},
+{t:"14:00",e:"🛥️",n:"해상 택시",img:"26-view-inecruise.jpg",d:["약 30분간의 크루즈로 이네만에서 후나야를 볼 수 있습니다"],ll:[35.6777, 135.2843],mv:["walk", "도보(약 5분)", "🚶5분"]},
+{t:"14:42",e:"🚏",n:"이네 버스 정류장",d:["‘아마노하시다테 모토이세 고노 신사’ 정류장에서 하차. 아마노하시다테를 사이에 둔 반대편입니다"],ll:[35.6752, 135.2877],mv:["bus", "버스(약 40분)", "🚌40분", [[35.679, 135.283], [35.669, 135.274], [35.6620089, 135.2640256], [35.6494933, 135.2534087], [35.626594, 135.2459151], [35.6085932, 135.2261045], [35.5897937, 135.2076455]]]},
+{t:"15:20",e:"⛩️",n:"모토이세 고노 신사",img:"26-view-motoise.jpg",d:["이세 신궁의 신들이 지금의 이세로 옮겨 가기 전에 모셨다고 전해지는 격식 높은 고사"],ll:[35.5828, 135.1967],mv:["walk", "도보(약 15분)", "🚶15분"]},
+{t:"15:40",e:"⛩️",n:"마나이 신사",img:"26-view-manai.jpg",d:["고노 신사의 오쿠미야로, 예로부터 물과 신비로운 신앙에 얽힌 성지로 알려져 있습니다"],ll:[35.5865, 135.1985],mv:["walk", "도보(약 15분)", "🚶15분"]},
+{t:"16:10",e:"🚲",n:"이치노미야역(관광선 승선장)",img:"26-view-ichonomiya.jpg",d:["렌털 자전거로 아마노하시다테를 건너세요. 피곤하면 페리로", "페리 승선장의 렌털 자전거 가게는 아마노하시다테 건너편에서 반납할 수 있습니다"],ll:[35.5812, 135.1952],mv:["bike", "자전거(약 15분)", "🚲15분", [[35.58, 135.1962], [35.5771692, 135.1979253], [35.571, 135.194]]]},
+{t:"16:25",e:"⛩️",n:"아마노하시다테 신사",img:"26-view-amanohasidate.jpg",d:["아마노하시다테 안에 있는 작은 신사", "주위가 바다인데도 염분이 없는 신기한 우물물 ‘이소시미즈’도 근처에 있습니다"],ll:[35.565, 135.189],mv:["bike", "자전거(약 10분)", "🚲10분", [[35.5618, 135.1868]]]},
+{t:"17:30",e:"🚉",n:"아마노하시다테역",d:["교토로는 고속버스나 전철로. 특급 열차도 편수는 적지만 있습니다"],ll:[35.5577, 135.1829]}
+];
+const COL={taxi:'#6b7b8c',walk:'#c0392b',train:'#f39800',bus:'#2f855a',bike:'#7b4fa3'};
+const list=document.getElementById('list');
+S.forEach((s,i)=>{
+ list.insertAdjacentHTML('beforeend','<div class="stop" id="st'+i+'" data-i="'+i+'">'+(s.img?'<img src="'+imgUrl(s.img)+'" alt="'+s.n+'" onerror="this.style.display=\'none\'">':'')+'<div class="sb"><div class="num">'+(i+1)+'</div><div><div class="time">'+s.t+'</div><p class="name">'+s.e+' '+s.n+'</p>'+(s.d.length?'<p class="desc">'+s.d.join('<br>')+'</p>':'')+(s.eat?'<div class="eat">🍽 '+s.eat+'</div>':'')+'</div></div></div>');
+ if(s.mv)list.insertAdjacentHTML('beforeend','<div class="move">'+({taxi:'🚕',walk:'🚶',train:'🚃',bus:'🚌',bike:'🚲'})[s.mv[0]]+' '+s.mv[1]+'</div>');
+});
+const gm=(a,b)=>{const c=i=>S[i].ll[0]+','+S[i].ll[1];let w=[];for(let i=a+1;i<b;i++)w.push(c(i));return 'https://www.google.com/maps/dir/?api=1&origin='+c(a)+'&destination='+c(b)+(w.length?'&waypoints='+w.join('%7C'):'')+'&travelmode=transit'};
+list.insertAdjacentHTML('beforeend','<div class="btns"><a target="_blank" rel="noopener" href="'+gm(0,7)+'">오전 경로를 Google 지도에서 열기(① → ⑧)</a><a target="_blank" rel="noopener" href="'+gm(7,13)+'">오후 경로를 Google 지도에서 열기(⑧ → ⑭)</a></div><p class="note screen">※선은 장소를 잇는 참고용이며 실제 경로가 아닙니다. 길찾기는 Google 지도에서 확인해 주세요. 지도: 지리원 타일(GSI)</p><p class="printonly">아마노하시다테·이네 하루 코스 ／ 지도: 일본 국토지리원(지리원 타일) ／ 선은 참고용입니다</p>');
+
+const STYLE='https://gsi-cyberjapan.github.io/gsivectortile-mapbox-gl-js/pale.json';
+const RASTER={version:8,sources:{r:{type:'raster',tiles:['https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png'],tileSize:256,maxzoom:18}},layers:[{id:'r',type:'raster',source:'r'}]};
+const pts=S.map(s=>[s.ll[1],s.ll[0]]);
+const b=new maplibregl.LngLatBounds();pts.forEach(p=>b.extend(p));S.forEach(s=>{if(s.mv&&s.mv[3])s.mv[3].forEach(v=>b.extend([v[1],v[0]]))});const pl=i=>[pts[i],...((S[i].mv&&S[i].mv[3])||[]).map(v=>[v[1],v[0]]),pts[i+1]];const midp=i=>{const p=pl(i);const d=[];let t=0;for(let k=0;k<p.length-1;k++){t+=Math.hypot(p[k+1][0]-p[k][0],p[k+1][1]-p[k][1]);d.push(t)}let h=t/2,k=0;while(k<d.length-1&&d[k]<h)k++;const a=k?d[k-1]:0,r=(h-a)/((d[k]-a)||1);return [p[k][0]+(p[k+1][0]-p[k][0])*r,p[k][1]+(p[k+1][1]-p[k][1])*r]};
+const FIT={padding:{top:60,bottom:60,left:70,right:110},duration:600};
+const mapEl=document.getElementById('map');
+const map=new maplibregl.Map({container:'map',style:STYLE,bounds:b,fitBoundsOptions:FIT,attributionControl:false,maxZoom:18,preserveDrawingBuffer:true,canvasContextAttributes:{preserveDrawingBuffer:true}});
+map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
+map.addControl(new maplibregl.AttributionControl({customAttribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">지리원 타일</a>'}));
+window.addEventListener('load',()=>{map.resize();map.fitBounds(b,{...FIT,duration:0})});
+window.addEventListener('resize',()=>{map.resize()});
+let loaded=false,fell=false;
+map.on('error',()=>{if(!loaded&&!fell){fell=true;map.setStyle(RASTER)}});
+function decorate(){
+ try{map.getStyle().layers.forEach(l=>{if(l.type==='symbol'&&l.layout&&l.layout['icon-image'])map.setLayoutProperty(l.id,'icon-image',null)})}catch(e){}
+ if(map.getSource('route'))return;
+ const f=[];for(let i=0;i<S.length-1;i++)f.push({type:'Feature',properties:{m:S[i].mv[0]},geometry:{type:'LineString',coordinates:pl(i)}});
+ map.addSource('route',{type:'geojson',data:{type:'FeatureCollection',features:f}});
+ const c=['match',['get','m'],'taxi',COL.taxi,'walk',COL.walk,'bus',COL.bus,'bike',COL.bike,COL.train];
+ map.addLayer({id:'r-solid',type:'line',source:'route',filter:['!=',['get','m'],'walk'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':c,'line-width':5,'line-opacity':.9}});
+ map.addLayer({id:'r-dash',type:'line',source:'route',filter:['==',['get','m'],'walk'],paint:{'line-color':c,'line-width':5,'line-dasharray':[1.2,1.2]}});
+}
+map.on('style.load',()=>{loaded=true;decorate()});
+for(let i=0;i<S.length-1;i++){
+ const el=document.createElement('div');el.className='seglbl';el.style.borderColor=COL[S[i].mv[0]];el.textContent=S[i].mv[2];
+ new maplibregl.Marker({element:el}).setLngLat(midp(i)).addTo(map);
+}
+const tz=()=>mapEl.classList.toggle('hide-seg',map.getZoom()<12.2);
+map.on('zoom',tz);map.on('load',tz);tz();
+S.forEach((s,i)=>{
+ const el=document.createElement('div');el.className='pinw';el.innerHTML='<div class="pin">'+(i+1)+'</div><div class="pn">'+s.n+'</div>';
+ el.addEventListener('click',e=>{e.stopPropagation();sel(i,true)});
+ new maplibregl.Marker({element:el,anchor:'left',offset:[-14,0]}).setLngLat(pts[i]).addTo(map);
+});
+function mark(i){
+ document.querySelectorAll('.stop').forEach((e,j)=>e.classList.toggle('on',i===j));
+ document.querySelectorAll('.pin').forEach((e,j)=>e.classList.toggle('on',i===j));
+}
+function sel(i,scroll){mark(i);map.flyTo({center:pts[i],zoom:15,duration:600});if(scroll)document.getElementById('st'+i).scrollIntoView({behavior:'smooth',block:'nearest'})}
+document.querySelectorAll('.stop').forEach(e=>e.addEventListener('click',()=>sel(+e.dataset.i,false)));
+document.getElementById('reset').onclick=()=>{document.querySelectorAll('.stop,.pin').forEach(e=>e.classList.remove('on'));map.fitBounds(b,FIT)};
+// PDF (print): insert map snapshot, then open print dialog
+document.getElementById('pdf').onclick=async()=>{
+ await Promise.race([Promise.all([...document.querySelectorAll('.stop img')].map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r}))),new Promise(r=>setTimeout(r,5000))]);
+ try{
+  map.fitBounds(b,{...FIT,duration:0});
+  await Promise.race([new Promise(r=>map.once('idle',r)),new Promise(r=>setTimeout(r,3000))]);
+  const c=map.getCanvas(),o=document.createElement('canvas');o.width=c.width;o.height=c.height;
+  const x=o.getContext('2d');x.fillStyle='#ebe7df';x.fillRect(0,0,o.width,o.height);
+  await new Promise(r=>{map.once('render',()=>{x.drawImage(c,0,0);r()});map.triggerRepaint()});
+  const k=c.width/c.clientWidth;
+  x.textAlign='center';x.textBaseline='middle';
+  S.forEach((s,i)=>{const p=map.project(pts[i]);x.beginPath();x.arc(p.x*k,p.y*k,13*k,0,7);x.fillStyle='#c0392b';x.fill();x.lineWidth=3*k;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='bold '+(13*k)+'px sans-serif';x.fillText(i+1,p.x*k,p.y*k+k)});
+  document.getElementById('printmap').src=o.toDataURL('image/jpeg',.9);
+ }catch(e){}
+ setTimeout(()=>window.print(),300);
+};
+</script>
+</body>
+</html>

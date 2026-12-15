@@ -2504,6 +2504,7 @@ function seasonalGuideHtml(code){
 /* Prefectures with a dedicated "by area" sub-page (real boundary map + named
    destinations within the prefecture). Empty/undefined for a code = no link shown. */
 const COURSE_BANNERS = {26:{href:'kyoto-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner_kr.jpg',alt:'교토 하루 정석 모델 코스 — 지도로 코스 보기'},29:{href:'nara-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/naracoursebanner_kr.jpg',alt:'나라 하루 정석 모델 코스 — 지도로 코스 보기'}};
+const COURSE_BANNERS2 = {26:{href:'amanohashidate-ine-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotoseacoursebanner_kr.jpg',alt:'아마노하시다테·이네, 바다의 교토로 — 지도로 코스 보기'}};
 const AREA_GUIDE_PAGES = {
   1: 'hokkaido-areas.html', 2: 'aomori-areas.html', 3: 'iwate-areas.html', 4: 'miyagi-areas.html',
   5: 'akita-areas.html', 6: 'yamagata-areas.html', 7: 'fukushima-areas.html',
@@ -3360,6 +3361,7 @@ function renderDetail(row){
       <div class="d-intro">${row[FIELD.intro]}</div>
       ${prefExtraHtml(row[FIELD.code])}
       ${COURSE_BANNERS[row[FIELD.code]] ? `<a class="course-banner" href="${COURSE_BANNERS[row[FIELD.code]].href}"><img src="${COURSE_BANNERS[row[FIELD.code]].img}" alt="${COURSE_BANNERS[row[FIELD.code]].alt}"></a>` : ''}
+      ${COURSE_BANNERS2[row[FIELD.code]] ? `<a class="course-banner" href="${COURSE_BANNERS2[row[FIELD.code]].href}"><img src="${COURSE_BANNERS2[row[FIELD.code]].img}" alt="${COURSE_BANNERS2[row[FIELD.code]].alt}"></a>` : ''}
       ${AREA_GUIDE_PAGES[row[FIELD.code]] ? `<a class="area-guide-link" href="${AREA_GUIDE_PAGES[row[FIELD.code]]}">${KO_NAMES[row[FIELD.code]]} 지역별 가이드 보기 →</a>` : ''}
       <div class="d-pop">인구: ${row[FIELD.pop]} (약)</div>
       ${buildShareWidget(
