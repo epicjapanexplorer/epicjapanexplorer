@@ -1193,6 +1193,7 @@
       <div class="d-nick">3 Must-Do Experiences</div>
       <ul class="d-extra-list"><li><b>1. Admire the Golden Splendor of Kinkaku-ji (The Golden Pavilion)</b>Marvel at Kinkaku-ji, one of Japan's most iconic Zen temples, whose top two floors are entirely covered in brilliant gold leaf. Set beside a mirror-like pond that reflects its shimmering facade against surrounding pine trees and manicured gardens, it offers an unforgettable sight in any season.</li><li><b>2. Take in Panoramic City Views from the Wooden Stage of Kiyomizu-dera</b>Visit Kiyomizu-dera, an ancient Buddhist temple founded in 778 and perched on Mount Otowa. Walk out onto its famous grand wooden stage—built entirely without nails—for breathtaking views over Kyoto, particularly mesmerizing framed by spring cherry blossoms or autumn maples.</li><li><b>3. Stroll Through Traditional Kyoto Streets in Historic Higashiyama</b>Step back in time along the atmospheric stone-paved lanes of Higashiyama. Wander down Ninenzaka and Sannenzaka preserved pedestrian slopes lined with traditional wooden teahouses, craft shops, and cafes, leading toward the majestic five-story silhouette of Yasaka Pagoda.</li></ul>
       <a class="course-banner" href="kyoto-course.html"><img src="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner_en.jpg" alt="Kyoto in One Day: Classic Model Course — see the route on the map"></a>
+      <a class="course-banner" href="amanohashidate-ine-course.html"><img src="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotoseacoursebanner_en.jpg" alt="Amanohashidate &amp; Ine: Kyoto by the Sea — see the route on the map"></a>
       <a class="area-guide-link" href="kyoto-areas.html">See Kyoto by area →</a>
       <div class="d-pop">Population: 2.5M (approx.)</div>
       
@@ -3388,7 +3389,8 @@ function seasonalGuideHtml(code){
 
 /* Prefectures with a dedicated "by area" sub-page (real boundary map + named
    destinations within the prefecture). Empty/undefined for a code = no link shown. */
-const COURSE_BANNERS = {26:{href:'kyoto-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner_en.jpg',alt:'Kyoto in One Day: Classic Model Course — see the route on the map'}};
+const COURSE_BANNERS = {26:{href:'kyoto-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner_en.jpg',alt:'Kyoto in One Day: Classic Model Course — see the route on the map'},29:{href:'nara-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/naracoursebanner_en.jpg',alt:'Nara in One Day: Classic Model Course — see the route on the map'}};
+const COURSE_BANNERS2 = {26:{href:'amanohashidate-ine-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotoseacoursebanner_en.jpg',alt:'Amanohashidate &amp; Ine: Kyoto by the Sea — see the route on the map'}};
 const AREA_GUIDE_PAGES = {
   1: 'hokkaido-areas.html', 2: 'aomori-areas.html', 3: 'iwate-areas.html', 4: 'miyagi-areas.html',
   5: 'akita-areas.html', 6: 'yamagata-areas.html', 7: 'fukushima-areas.html',
@@ -4818,6 +4820,7 @@ function renderDetail(row){
       <div class="d-intro">${row[FIELD.intro]}</div>
       ${prefExtraHtml(row[FIELD.code])}
       ${COURSE_BANNERS[row[FIELD.code]] ? `<a class="course-banner" href="${COURSE_BANNERS[row[FIELD.code]].href}"><img src="${COURSE_BANNERS[row[FIELD.code]].img}" alt="${COURSE_BANNERS[row[FIELD.code]].alt}"></a>` : ''}
+      ${COURSE_BANNERS2[row[FIELD.code]] ? `<a class="course-banner" href="${COURSE_BANNERS2[row[FIELD.code]].href}"><img src="${COURSE_BANNERS2[row[FIELD.code]].img}" alt="${COURSE_BANNERS2[row[FIELD.code]].alt}"></a>` : ''}
       ${AREA_GUIDE_PAGES[row[FIELD.code]] ? `<a class="area-guide-link" href="${AREA_GUIDE_PAGES[row[FIELD.code]]}">See ${row[FIELD.name]} by area →</a>` : ''}
       <div class="d-pop">Population: ${row[FIELD.pop]} (approx.)</div>
       ${buildShareWidget(
