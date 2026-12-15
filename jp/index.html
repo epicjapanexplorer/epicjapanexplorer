@@ -2265,6 +2265,7 @@ const PREFECTURE_AFFILIATES = {
 };
 /* エリアガイドページを持つ都道府県(コード→ファイル名)。バッチごとに追加。 */
 const COURSE_BANNERS = {26:{href:'kyoto-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner.jpg',alt:'京都1日王道モデルコース — 地図でコースを見る'},29:{href:'nara-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/naracoursebanner.jpg',alt:'奈良1日王道モデルコース — 地図でコースを見る'}};
+const COURSE_BANNERS2 = {26:{href:'amanohashidate-ine-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotoseacoursebanner.jpg',alt:'天橋立・伊根、海の京都へ — 地図でコースを見る'}};
 const AREA_GUIDE_PAGES = {
   1: 'hokkaido-areas.html', 2: 'aomori-areas.html', 3: 'iwate-areas.html', 4: 'miyagi-areas.html',
   5: 'akita-areas.html', 6: 'yamagata-areas.html', 7: 'fukushima-areas.html',
@@ -3684,6 +3685,7 @@ function renderDetail(row){
         true
       )}
       ${COURSE_BANNERS[row[FIELD.code]] ? `<a class="course-banner" href="${COURSE_BANNERS[row[FIELD.code]].href}"><img src="${COURSE_BANNERS[row[FIELD.code]].img}" alt="${COURSE_BANNERS[row[FIELD.code]].alt}"></a>` : ''}
+      ${COURSE_BANNERS2[row[FIELD.code]] ? `<a class="course-banner" href="${COURSE_BANNERS2[row[FIELD.code]].href}"><img src="${COURSE_BANNERS2[row[FIELD.code]].img}" alt="${COURSE_BANNERS2[row[FIELD.code]].alt}"></a>` : ''}
       ${AREA_GUIDE_PAGES[row[FIELD.code]] ? `<a class="area-guide-link" href="${AREA_GUIDE_PAGES[row[FIELD.code]]}">${JP_PREF_NAMES[row[FIELD.code]]}をエリア別に見る →</a>` : ''}
     </div>
 
