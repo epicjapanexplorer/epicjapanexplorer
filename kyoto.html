@@ -24,7 +24,7 @@
 <meta property="og:url" content="https://epicjapanexplorer.com/kyoto.html">
 <meta property="og:title" content="Kyoto Travel Guide: A Thousand Years of Capital | Epic Japan Explorer">
 <meta property="og:description" content="Discover a thousand years of temples, bamboo groves, geisha-lit streets, refined kaiseki cuisine, and timeless traditional culture.">
-<meta property="og:image" content="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/22/22-view-mihonomatsubara.jpg">
+<meta property="og:image" content="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/26/26-view-kiyomizu.jpg">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,12 +42,18 @@
     },
     {
       "@type": "WebPage",
-      "@id": "https://epicjapanexplorer.com/#webpage",
-      "url": "https://epicjapanexplorer.com/",
-      "name": "Epic Japan Explorer | Interactive Map of All 47 Prefectures",
-      "description": "Explore Japan's 47 prefectures on an interactive map — must-see views, local food, hidden neighborhoods, and travel tips from a native Japanese guide.",
+      "@id": "https://epicjapanexplorer.com/kyoto.html#webpage",
+      "url": "https://epicjapanexplorer.com/kyoto.html",
+      "name": "Kyoto Travel Guide: A Thousand Years of Capital | Epic Japan Explorer",
+      "description": "Discover a thousand years of temples, bamboo groves, geisha-lit streets, refined kaiseki cuisine, and timeless traditional culture.",
       "inLanguage": "en",
-      "isPartOf": { "@id": "https://epicjapanexplorer.com/#website" }
+      "isPartOf": {
+        "@id": "https://epicjapanexplorer.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/26/26-view-kiyomizu.jpg"
+      }
     }
   ]
 }
@@ -1834,7 +1840,7 @@
             <div class="ed-festival-month">${f.month} · ${f.prefName}</div>
             <div class="ed-festival-name">${edEsc(f.name)}</div>
             <p class="ed-festival-desc">${f.desc}</p>
-            ${f.yt ? `<a class="ed-festival-yt" href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">▶ Watch on YouTube</a>` : `<span class="ed-festival-noyt">Coming soon</span>`}
+            ${f.yt ? `<a class="ed-festival-yt" href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">▶ Watch on YouTube</a>` : ``}
           </div>
         </div>
       `).join('');
@@ -2574,7 +2580,7 @@
 </nav>
 <footer>
   <span>© 2026 Epic Japan Explorer — epicjapanexplorer</span>
-  <span><a href="about.html" class="footer-link">About the Creator</a> · <a href="privacy.html" class="footer-link">Privacy Policy</a> · Data: approximate reference values</span>
+  <span><a href="about.html" class="footer-link">About the Creator &amp; Contact</a> · <a href="privacy.html" class="footer-link">Privacy Policy</a></span>
 </footer>
 
 <div id="tipsModal" class="tips-modal">

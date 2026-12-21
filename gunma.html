@@ -24,7 +24,7 @@
 <meta property="og:url" content="https://epicjapanexplorer.com/gunma.html">
 <meta property="og:title" content="Gunma Travel Guide: Hot-Spring Highlands | Epic Japan Explorer">
 <meta property="og:description" content="Discover legendary hot springs, volcanic landscapes, highland greenery, hearty noodle dishes, and dramatic mountain scenery.">
-<meta property="og:image" content="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/22/22-view-mihonomatsubara.jpg">
+<meta property="og:image" content="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/10/10-view-kusatsu.jpg">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,12 +42,18 @@
     },
     {
       "@type": "WebPage",
-      "@id": "https://epicjapanexplorer.com/#webpage",
-      "url": "https://epicjapanexplorer.com/",
-      "name": "Epic Japan Explorer | Interactive Map of All 47 Prefectures",
-      "description": "Explore Japan's 47 prefectures on an interactive map — must-see views, local food, hidden neighborhoods, and travel tips from a native Japanese guide.",
+      "@id": "https://epicjapanexplorer.com/gunma.html#webpage",
+      "url": "https://epicjapanexplorer.com/gunma.html",
+      "name": "Gunma Travel Guide: Hot-Spring Highlands | Epic Japan Explorer",
+      "description": "Discover legendary hot springs, volcanic landscapes, highland greenery, hearty noodle dishes, and dramatic mountain scenery.",
       "inLanguage": "en",
-      "isPartOf": { "@id": "https://epicjapanexplorer.com/#website" }
+      "isPartOf": {
+        "@id": "https://epicjapanexplorer.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/10/10-view-kusatsu.jpg"
+      }
     }
   ]
 }
@@ -334,6 +340,9 @@
   .d-extra-list li{font-size:14px;color:#454a45;line-height:1.6;padding:8px 0;border-top:1px dashed var(--line);}
   .d-extra-list li:first-child{border-top:none;}
   .d-extra-list li b{display:block;color:var(--aiiro-deep);font-weight:700;}
+  .course-banner{display:block;margin-top:14px;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 4px 14px rgba(179,38,30,.28);border:1px solid rgba(179,38,30,.25);}
+  .course-banner img{width:100%;height:auto;display:block;transition:transform .25s;}
+  .course-banner:hover img{transform:scale(1.02);}
   .area-guide-link{
     display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:700;
     color:var(--shu);text-decoration:none;border-bottom:1px solid var(--shu);padding-bottom:1px;
@@ -1644,7 +1653,7 @@
             <div class="ed-festival-month">${f.month} · ${f.prefName}</div>
             <div class="ed-festival-name">${edEsc(f.name)}</div>
             <p class="ed-festival-desc">${f.desc}</p>
-            ${f.yt ? `<a class="ed-festival-yt" href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">▶ Watch on YouTube</a>` : `<span class="ed-festival-noyt">Coming soon</span>`}
+            ${f.yt ? `<a class="ed-festival-yt" href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">▶ Watch on YouTube</a>` : ``}
           </div>
         </div>
       `).join('');
@@ -2384,7 +2393,7 @@
 </nav>
 <footer>
   <span>© 2026 Epic Japan Explorer — epicjapanexplorer</span>
-  <span><a href="about.html" class="footer-link">About the Creator</a> · <a href="privacy.html" class="footer-link">Privacy Policy</a> · Data: approximate reference values</span>
+  <span><a href="about.html" class="footer-link">About the Creator &amp; Contact</a> · <a href="privacy.html" class="footer-link">Privacy Policy</a></span>
 </footer>
 
 <div id="tipsModal" class="tips-modal">
@@ -3199,6 +3208,7 @@ function seasonalGuideHtml(code){
 
 /* Prefectures with a dedicated "by area" sub-page (real boundary map + named
    destinations within the prefecture). Empty/undefined for a code = no link shown. */
+const COURSE_BANNERS = {26:{href:'kyoto-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner_en.jpg',alt:'Kyoto in One Day: Classic Model Course — see the route on the map'},29:{href:'nara-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/naracoursebanner_en.jpg',alt:'Nara in One Day: Classic Model Course — see the route on the map'}};
 const AREA_GUIDE_PAGES = {
   1: 'hokkaido-areas.html', 2: 'aomori-areas.html', 3: 'iwate-areas.html', 4: 'miyagi-areas.html',
   5: 'akita-areas.html', 6: 'yamagata-areas.html', 7: 'fukushima-areas.html',
@@ -4627,6 +4637,7 @@ function renderDetail(row){
       <div class="d-nick">${row[FIELD.nick]}</div>
       <div class="d-intro">${row[FIELD.intro]}</div>
       ${prefExtraHtml(row[FIELD.code])}
+      ${COURSE_BANNERS[row[FIELD.code]] ? `<a class="course-banner" href="${COURSE_BANNERS[row[FIELD.code]].href}"><img src="${COURSE_BANNERS[row[FIELD.code]].img}" alt="${COURSE_BANNERS[row[FIELD.code]].alt}"></a>` : ''}
       ${AREA_GUIDE_PAGES[row[FIELD.code]] ? `<a class="area-guide-link" href="${AREA_GUIDE_PAGES[row[FIELD.code]]}">See ${row[FIELD.name]} by area →</a>` : ''}
       <div class="d-pop">Population: ${row[FIELD.pop]} (approx.)</div>
       ${buildShareWidget(

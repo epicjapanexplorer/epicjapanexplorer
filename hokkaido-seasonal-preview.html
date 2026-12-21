@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北海道 季節別ガイド | Epic Japan Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --washi:#f4efe3;
+    --washi-deep:#ece3d0;
+    --sumi:#1e2222;
+    --aiiro:#1c3a5e;
+    --aiiro-deep:#122740;
+    --shu:#c1440e;
+    --shu-deep:#9c350a;
+    --gold:#b8862f;
+    --line:#d8cdb2;
+    --radius:2px;
+    --font-display:'Shippori Mincho', serif;
+    --font-body:'Noto Sans JP', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--washi);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(28,58,94,0.05), transparent 45%),
+      radial-gradient(circle at 90% 80%, rgba(193,68,14,0.06), transparent 40%);
+    color:var(--sumi);
+    font-family:var(--font-body);
+    line-height:1.7;
+  }
+  main{max-width:900px;margin:0 auto;padding:48px 6vw 80px;}
+
+  .page-head{margin-bottom:36px;}
+  .page-eyebrow{
+    font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);font-weight:700;
+    margin-bottom:8px;
+  }
+  h1{
+    font-family:var(--font-display);font-weight:700;font-size:clamp(30px,5vw,42px);
+    color:var(--aiiro-deep);margin:0 0 10px;
+  }
+  .page-lede{font-size:15px;color:#5a5f5f;max-width:640px;}
+
+  .season-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media (max-width:700px){.season-grid{grid-template-columns:1fr;}}
+
+  .season-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  }
+  .season-band{
+    padding:20px 22px 16px;color:#fff;position:relative;
+  }
+  .season-band.spring{background:linear-gradient(120deg,#7a9e6f,#4f7a45);}
+  .season-band.summer{background:linear-gradient(120deg,#2f8f9e,#1c5a66);}
+  .season-band.autumn{background:linear-gradient(120deg,var(--shu),var(--shu-deep));}
+  .season-band.winter{background:linear-gradient(120deg,var(--aiiro),var(--aiiro-deep));}
+  .season-name{
+    font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1.2;
+  }
+  .season-months{font-size:12.5px;opacity:0.85;margin-top:2px;}
+
+  .temp-row{
+    display:flex;gap:10px;margin-top:14px;
+  }
+  .temp-chip{
+    background:rgba(255,255,255,0.18);border-radius:var(--radius);
+    padding:6px 10px;text-align:center;flex:1;
+  }
+  .temp-chip .m{font-size:10.5px;opacity:0.8;display:block;}
+  .temp-chip .t{font-family:var(--font-display);font-weight:700;font-size:17px;display:block;margin-top:1px;}
+
+  .season-body{padding:18px 22px 22px;}
+  .season-block-title{
+    font-size:11px;font-weight:700;letter-spacing:0.06em;color:var(--gold);text-transform:uppercase;
+    margin:0 0 4px;
+  }
+  .season-block-title.second{margin-top:14px;}
+  .season-text{font-size:14px;color:#33372f;margin:0;line-height:1.75;}
+
+  .data-note{
+    margin-top:32px;padding:14px 18px;border:1px dashed var(--gold);border-radius:var(--radius);
+    font-size:12px;color:#6a5a2f;background:#fbf6e9;
+  }
+  footer{padding:36px 6vw 48px;border-top:1px solid var(--line);font-size:12px;color:#7d7a70;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .footer-link{color:var(--shu);font-weight:700;text-decoration:none;border-bottom:1px solid var(--shu);}
+</style>
+<link rel="canonical" href="https://epicjapanexplorer.com/hokkaido-seasonal-preview.html">
+</head>
+<body>
+
+<main>
+  <div class="page-head">
+    <div class="page-eyebrow">Seasonal Guide — Preview</div>
+    <h1>北海道 季節別ガイド</h1>
+    <p class="page-lede">おすすめの過ごし方と服装。気象庁の平年値(1991〜2020年、札幌地点)をもとにした、季節ごとの実用ガイドです。</p>
+  </div>
+
+  <div class="season-grid">
+
+    <div class="season-card">
+      <div class="season-band spring">
+        <div class="season-name">春</div>
+        <div class="season-months">3月〜5月</div>
+        <div class="temp-row">
+          <div class="temp-chip"><span class="m">3月</span><span class="t">1.1℃</span></div>
+          <div class="temp-chip"><span class="m">4月</span><span class="t">7.3℃</span></div>
+          <div class="temp-chip"><span class="m">5月</span><span class="t">13.0℃</span></div>
+        </div>
+      </div>
+      <div class="season-body">
+        <p class="season-block-title">📸 おすすめの体験・魅力</p>
+        <p class="season-text">本州より1ヶ月以上遅く、5月にようやく桜が満開になる独特の季節感が魅力。雪解けとともに大地が一気に色づき、観光地も静かに動き出す。</p>
+        <p class="season-block-title second">👕 服装・注意点</p>
+        <p class="season-text">3月はまだ根雪が残り、朝晩の気温は氷点下になることもあるため、厚手のコートと防寒インナー、手袋を用意しておきたい。</p>
+      </div>
+    </div>
+
+    <div class="season-card">
+      <div class="season-band summer">
+        <div class="season-name">夏</div>
+        <div class="season-months">6月〜8月</div>
+        <div class="temp-row">
+          <div class="temp-chip"><span class="m">6月</span><span class="t">17.0℃</span></div>
+          <div class="temp-chip"><span class="m">7月</span><span class="t">21.1℃</span></div>
+          <div class="temp-chip"><span class="m">8月</span><span class="t">22.3℃</span></div>
+        </div>
+      </div>
+      <div class="season-body">
+        <p class="season-block-title">📸 おすすめの体験・魅力</p>
+        <p class="season-text">梅雨がなく、湿度の低いカラッとした快適な夏が広がり、本州の猛暑を避ける避暑地として人気を集める季節。</p>
+        <p class="season-block-title second">👕 服装・注意点</p>
+        <p class="season-text">日中は25℃を超える日も多く、朝晩は15℃前後まで冷え込むため、薄手の羽織りものとストールを一枚持っておくと安心できる。</p>
+      </div>
+    </div>
+
+    <div class="season-card">
+      <div class="season-band autumn">
+        <div class="season-name">秋</div>
+        <div class="season-months">9月〜11月</div>
+        <div class="temp-row">
+          <div class="temp-chip"><span class="m">9月</span><span class="t">18.6℃</span></div>
+          <div class="temp-chip"><span class="m">10月</span><span class="t">12.1℃</span></div>
+          <div class="temp-chip"><span class="m">11月</span><span class="t">5.2℃</span></div>
+        </div>
+      </div>
+      <div class="season-body">
+        <p class="season-block-title">📸 おすすめの体験・魅力</p>
+        <p class="season-text">日本一早い紅葉シーズンが9月下旬から始まり、大雪山系は9月中旬にはすでに色づき始める。10月には初雪が降ることもあり季節の進みが早い。</p>
+        <p class="season-block-title second">👕 服装・注意点</p>
+        <p class="season-text">日々の寒暖差が非常に大きいため、フリースやダウンベストで体温をこまめに調整できる服装が便利。</p>
+      </div>
+    </div>
+
+    <div class="season-card">
+      <div class="season-band winter">
+        <div class="season-name">冬</div>
+        <div class="season-months">12月〜2月</div>
+        <div class="temp-row">
+          <div class="temp-chip"><span class="m">12月</span><span class="t">-0.9℃</span></div>
+          <div class="temp-chip"><span class="m">1月</span><span class="t">-3.2℃</span></div>
+          <div class="temp-chip"><span class="m">2月</span><span class="t">-2.7℃</span></div>
+        </div>
+      </div>
+      <div class="season-body">
+        <p class="season-block-title">📸 おすすめの体験・魅力</p>
+        <p class="season-text">世界屈指のパウダースノーが降り積もり、スキー・スノーボード目当ての旅行者で国内外から賑わう本格的な雪国シーズン。</p>
+        <p class="season-block-title second">👕 服装・注意点</p>
+        <p class="season-text">氷点下10℃を下回る日も珍しくない厳寒地のため、防寒着・防水ブーツ・耳当て・使い捨てカイロなど本格的な防寒装備が欠かせない。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="data-note">
+    📊 気温データ出典:気象庁 平年値(統計期間1991〜2020年、札幌地点) — 実際のサイト掲載時は出典を明記します。
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 Baeru-Travel — 映えるトラベル&amp;グルメ</span>
+  <span><a href="jp/about.html" class="footer-link">クリエイターについて＆問い合わせ</a> · <a href="jp/privacy.html" class="footer-link">プライバシーポリシー</a></span>
+</footer>
+
+</body>
+</html>
