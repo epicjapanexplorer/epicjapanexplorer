@@ -85,6 +85,8 @@
   .festival-yt:hover{color:var(--shu-deep);border-color:var(--shu-deep);}
   .festival-noyt{font-size:12px;color:#9a9488;}
   :lang(ko){word-break:keep-all; overflow-wrap:anywhere;}
+  footer{padding:36px 6vw 48px;border-top:1px solid var(--line);font-size:12px;color:#7d7a70;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .footer-link{color:var(--shu);font-weight:700;text-decoration:none;border-bottom:1px solid var(--shu);}
 </style>
 </head>
 <body>
@@ -277,6 +279,11 @@ function getCurrentSeason(){
 
 renderSeason(getCurrentSeason());
 </script>
+
+<footer>
+  <span>© 2026 Epic Japan Explorer — epicjapanexplorer</span>
+  <span><a href="about.html" class="footer-link">제작자 소개 및 문의</a> · <a href="privacy.html" class="footer-link">개인정보 처리방침</a></span>
+</footer>
 
 </body>
 </html>
