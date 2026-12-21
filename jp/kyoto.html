@@ -24,7 +24,7 @@
 <meta property="og:url" content="https://epicjapanexplorer.com/jp/kyoto.html">
 <meta property="og:title" content="京都府旅行ガイド｜千年の都 | 映えるトラベル&amp;グルメ">
 <meta property="og:description" content="千年の歴史を刻む寺院、竹林、灯りともる花街、洗練された懐石料理、変わらぬ伝統文化を巡る旅。">
-<meta property="og:image" content="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/22/22-view-mihonomatsubara.jpg">
+<meta property="og:image" content="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/26/26-view-kiyomizu.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,19 +35,25 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://epicjapanexplorer.com/jp/#website",
-      "url": "https://epicjapanexplorer.com/jp/",
-      "name": "映えるトラベル&グルメ",
-      "inLanguage": "ja-JP"
+      "@id": "https://epicjapanexplorer.com/#website",
+      "url": "https://epicjapanexplorer.com/",
+      "name": "Epic Japan Explorer",
+      "inLanguage": "ja"
     },
     {
       "@type": "WebPage",
-      "@id": "https://epicjapanexplorer.com/jp/#webpage",
-      "url": "https://epicjapanexplorer.com/jp/",
-      "name": "映えるトラベル&グルメ | 日本47都道府県 インタラクティブマップ",
-      "description": "日本47都道府県をインタラクティブマップで探索。絶景スポット・ご当地グルメ・写真ギャラリーまで、県ごとにまるごとチェックできます。",
-      "inLanguage": "ja-JP",
-      "isPartOf": { "@id": "https://epicjapanexplorer.com/jp/#website" }
+      "@id": "https://epicjapanexplorer.com/jp/kyoto.html#webpage",
+      "url": "https://epicjapanexplorer.com/jp/kyoto.html",
+      "name": "京都府旅行ガイド｜千年の都 | 映えるトラベル&グルメ",
+      "description": "千年の歴史を刻む寺院、竹林、灯りともる花街、洗練された懐石料理、変わらぬ伝統文化を巡る旅。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://epicjapanexplorer.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/26/26-view-kiyomizu.jpg"
+      }
     }
   ]
 }
@@ -1764,7 +1770,7 @@
             <div class="ed-festival-month">${f.month} ・ ${f.prefName}</div>
             <div class="ed-festival-name">${edEsc(f.name)}</div>
             <p class="ed-festival-desc">${f.desc}</p>
-            ${f.yt ? `<a class="ed-festival-yt" href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">▶ YouTubeで見る</a>` : `<span class="ed-festival-noyt">動画は準備中です</span>`}
+            ${f.yt ? `<a class="ed-festival-yt" href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">▶ YouTubeで見る</a>` : ``}
           </div>
         </div>
       `).join('');
@@ -1832,7 +1838,7 @@
 </nav>
 <footer>
   <span>© 2026 Baeru-Travel — 映えるトラベル&グルメ</span>
-  <span><a href="about.html" style="color:var(--shu);font-weight:700;text-decoration:none;border-bottom:1px solid var(--shu);">クリエイターについて</a> · <a href="privacy.html" style="color:var(--shu);font-weight:700;text-decoration:none;border-bottom:1px solid var(--shu);">プライバシーポリシー</a> · Data: approximate reference values</span>
+  <span><a href="about.html" style="color:var(--shu);font-weight:700;text-decoration:none;border-bottom:1px solid var(--shu);">クリエイターについて＆問い合わせ</a> · <a href="privacy.html" style="color:var(--shu);font-weight:700;text-decoration:none;border-bottom:1px solid var(--shu);">プライバシーポリシー</a></span>
 </footer>
 
 <div id="tipsModal" class="tips-modal">
