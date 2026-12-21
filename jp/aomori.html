@@ -24,7 +24,7 @@
 <meta property="og:url" content="https://epicjapanexplorer.com/jp/aomori.html">
 <meta property="og:title" content="青森県旅行ガイド｜りんご畑の玄関口 | 映えるトラベル&amp;グルメ">
 <meta property="og:description" content="縄文の古代史、燃えるような夏祭り、どこまでも続くりんご畑、新鮮な海の幸、深い雪国の風景を巡る旅。">
-<meta property="og:image" content="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/22/22-view-mihonomatsubara.jpg">
+<meta property="og:image" content="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/2/2-view-nebuta.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,19 +35,25 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://epicjapanexplorer.com/jp/#website",
-      "url": "https://epicjapanexplorer.com/jp/",
-      "name": "映えるトラベル&グルメ",
-      "inLanguage": "ja-JP"
+      "@id": "https://epicjapanexplorer.com/#website",
+      "url": "https://epicjapanexplorer.com/",
+      "name": "Epic Japan Explorer",
+      "inLanguage": "ja"
     },
     {
       "@type": "WebPage",
-      "@id": "https://epicjapanexplorer.com/jp/#webpage",
-      "url": "https://epicjapanexplorer.com/jp/",
-      "name": "映えるトラベル&グルメ | 日本47都道府県 インタラクティブマップ",
-      "description": "日本47都道府県をインタラクティブマップで探索。絶景スポット・ご当地グルメ・写真ギャラリーまで、県ごとにまるごとチェックできます。",
-      "inLanguage": "ja-JP",
-      "isPartOf": { "@id": "https://epicjapanexplorer.com/jp/#website" }
+      "@id": "https://epicjapanexplorer.com/jp/aomori.html#webpage",
+      "url": "https://epicjapanexplorer.com/jp/aomori.html",
+      "name": "青森県旅行ガイド｜りんご畑の玄関口 | 映えるトラベル&グルメ",
+      "description": "縄文の古代史、燃えるような夏祭り、どこまでも続くりんご畑、新鮮な海の幸、深い雪国の風景を巡る旅。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://epicjapanexplorer.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/2/2-view-nebuta.jpg"
+      }
     }
   ]
 }
@@ -1630,7 +1636,7 @@
             <div class="ed-festival-month">${f.month} ・ ${f.prefName}</div>
             <div class="ed-festival-name">${edEsc(f.name)}</div>
             <p class="ed-festival-desc">${f.desc}</p>
-            ${f.yt ? `<a class="ed-festival-yt" href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">▶ YouTubeで見る</a>` : `<span class="ed-festival-noyt">動画は準備中です</span>`}
+            ${f.yt ? `<a class="ed-festival-yt" href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">▶ YouTubeで見る</a>` : ``}
           </div>
         </div>
       `).join('');
@@ -1698,7 +1704,7 @@
 </nav>
 <footer>
   <span>© 2026 Baeru-Travel — 映えるトラベル&グルメ</span>
-  <span><a href="about.html" style="color:var(--shu);font-weight:700;text-decoration:none;border-bottom:1px solid var(--shu);">クリエイターについて</a> · <a href="privacy.html" style="color:var(--shu);font-weight:700;text-decoration:none;border-bottom:1px solid var(--shu);">プライバシーポリシー</a> · Data: approximate reference values</span>
+  <span><a href="about.html" style="color:var(--shu);font-weight:700;text-decoration:none;border-bottom:1px solid var(--shu);">クリエイターについて＆問い合わせ</a> · <a href="privacy.html" style="color:var(--shu);font-weight:700;text-decoration:none;border-bottom:1px solid var(--shu);">プライバシーポリシー</a></span>
 </footer>
 
 <div id="tipsModal" class="tips-modal">
@@ -2526,7 +2532,8 @@ const PREFECTURE_AFFILIATES = {
   ],
 };
 /* エリアガイドページを持つ都道府県(コード→ファイル名)。バッチごとに追加。 */
-const COURSE_BANNERS = {26:{href:'kyoto-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner.jpg',alt:'京都1日王道モデルコース — 地図でコースを見る'}};
+const COURSE_BANNERS = {26:{href:'kyoto-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotocoursebanner.jpg',alt:'京都1日王道モデルコース — 地図でコースを見る'},29:{href:'nara-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/naracoursebanner.jpg',alt:'奈良1日王道モデルコース — 地図でコースを見る'}};
+const COURSE_BANNERS2 = {26:{href:'amanohashidate-ine-course.html',img:'https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/kyotoseacoursebanner.jpg',alt:'天橋立・伊根、海の京都へ — 地図でコースを見る'}};
 const AREA_GUIDE_PAGES = {
   1: 'hokkaido-areas.html', 2: 'aomori-areas.html', 3: 'iwate-areas.html', 4: 'miyagi-areas.html',
   5: 'akita-areas.html', 6: 'yamagata-areas.html', 7: 'fukushima-areas.html',
@@ -3946,6 +3953,7 @@ function renderDetail(row){
         true
       )}
       ${COURSE_BANNERS[row[FIELD.code]] ? `<a class="course-banner" href="${COURSE_BANNERS[row[FIELD.code]].href}"><img src="${COURSE_BANNERS[row[FIELD.code]].img}" alt="${COURSE_BANNERS[row[FIELD.code]].alt}"></a>` : ''}
+      ${COURSE_BANNERS2[row[FIELD.code]] ? `<a class="course-banner" href="${COURSE_BANNERS2[row[FIELD.code]].href}"><img src="${COURSE_BANNERS2[row[FIELD.code]].img}" alt="${COURSE_BANNERS2[row[FIELD.code]].alt}"></a>` : ''}
       ${AREA_GUIDE_PAGES[row[FIELD.code]] ? `<a class="area-guide-link" href="${AREA_GUIDE_PAGES[row[FIELD.code]]}">${JP_PREF_NAMES[row[FIELD.code]]}をエリア別に見る →</a>` : ''}
     </div>
 

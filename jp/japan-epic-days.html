@@ -84,6 +84,8 @@
   .festival-yt{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--shu);text-decoration:none;border-bottom:1px solid var(--shu);padding-bottom:1px;}
   .festival-yt:hover{color:var(--shu-deep);border-color:var(--shu-deep);}
   .festival-noyt{font-size:12px;color:#9a9488;}
+  footer{padding:36px 6vw 48px;border-top:1px solid var(--line);font-size:12px;color:#7d7a70;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .footer-link{color:var(--shu);font-weight:700;text-decoration:none;border-bottom:1px solid var(--shu);}
 </style>
 </head>
 <body>
@@ -242,7 +244,7 @@ function renderSeason(season){
           <div class="festival-month">${f.month} ・ ${f.prefName}</div>
           <div class="festival-name">${esc(f.name)}</div>
           <p class="festival-desc">${f.desc}</p>
-          ${f.yt ? `<a class="festival-yt" href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">▶ YouTubeで見る</a>` : `<span class="festival-noyt">動画は準備中です</span>`}
+          ${f.yt ? `<a class="festival-yt" href="https://www.youtube.com/watch?v=${f.yt}" target="_blank" rel="noopener">▶ YouTubeで見る</a>` : ``}
         </div>
       </div>
     `).join('');
@@ -272,6 +274,11 @@ function getCurrentSeason(){
 
 renderSeason(getCurrentSeason());
 </script>
+
+<footer>
+  <span>© 2026 Baeru-Travel — 映えるトラベル&amp;グルメ</span>
+  <span><a href="about.html" class="footer-link">クリエイターについて＆問い合わせ</a> · <a href="privacy.html" class="footer-link">プライバシーポリシー</a></span>
+</footer>
 
 </body>
 </html>
