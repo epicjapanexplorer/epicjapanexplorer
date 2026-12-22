@@ -1,21 +1,20 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>일본, 얼마나 알고 계신가요? | Epic Japan Explorer</title>
-<meta name="description" content="일본의 문화, 관습, 일상생활에 대한 지식을 10개의 간단한 퀴즈로 확인해 보세요.">
-<meta property="og:title" content="일본, 얼마나 알고 계신가요? | Epic Japan Explorer">
-<meta property="og:description" content="일본의 문화, 관습, 일상생활에 대한 지식을 10개의 간단한 퀴즈로 확인해 보세요.">
-<meta property="og:image" content="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/krquizbanner.jpg">
+<title>Think You Know Japan? | Epic Japan Explorer</title>
+<meta name="description" content="Test your knowledge of Japan's culture, customs, and everyday life with 10 quick True/False questions.">
+<meta property="og:title" content="Think You Know Japan? | Epic Japan Explorer">
+<meta property="og:image" content="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/travel-tips/quizbanner.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://epicjapanexplorer.com/ko/quiz.html">
+<link rel="canonical" href="https://epicjapanexplorer.com/quiz.html">
 <link rel="alternate" hreflang="en" href="https://epicjapanexplorer.com/quiz.html">
 <link rel="alternate" hreflang="zh-TW" href="https://epicjapanexplorer.com/zh-tw/quiz.html">
 <link rel="alternate" hreflang="ko" href="https://epicjapanexplorer.com/ko/quiz.html">
 <link rel="alternate" hreflang="x-default" href="https://epicjapanexplorer.com/quiz.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --washi:#f4efe3;
@@ -28,8 +27,8 @@
     --gold:#b8862f;
     --line:#d8cdb2;
     --radius:2px;
-    --font-display:'Noto Serif KR', serif;
-    --font-body:'Noto Sans KR', sans-serif;
+    --font-display:'Shippori Mincho', serif;
+    --font-body:'Noto Sans JP', sans-serif;
   }
   *{box-sizing:border-box;}
   body{
@@ -180,8 +179,6 @@
   body.is-result .qhero{display:none;}
   body.is-result main.quiz{margin-top:28px;}
   [hidden]{display:none !important;}
-  .q-feedback i{font-style:normal;font-weight:700;}
-  :lang(ko){word-break:keep-all;overflow-wrap:anywhere;}
   footer{margin-top:0;}
   @media (max-width:420px){.q-card{padding:22px 16px 18px;}.q-btn{min-height:86px;}.q-card::after{font-size:92px;}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;}.petals{display:none;}}
@@ -198,67 +195,67 @@
     <span class="divider"></span>
     <span class="brand-name">Epic<span class="accent"> Japan</span> Explorer</span>
   </div>
-  <a class="back-link" href="./">&larr; 지도로 돌아가기</a>
+  <a class="back-link" href="./">&larr; Back to the map</a>
 </header>
 
 <div class="qhero">
-  <p class="qeyebrow">문화 &middot; 관습 &middot; 일상생활</p>
-  <h1>일본, 얼마나 <em>알고 계신가요?</em></h1>
-  <p class="quiz-intro">일본의 문화, 관습, 일상생활에 대한 지식을 10개의 간단한 퀴즈로 확인해 보세요!</p>
+  <p class="qeyebrow">Culture &middot; Customs &middot; Everyday Life</p>
+  <h1>Think You Know <em>Japan?</em></h1>
+  <p class="quiz-intro">Test your knowledge of Japan&rsquo;s culture, customs, and everyday life with 10 quick questions!</p>
 </div>
 
 <main class="quiz">
   <section id="quizPlay" aria-live="polite">
     <div class="q-meta">
-      <div class="q-progress" id="qProgress">문제 <b>1</b> / 10</div>
+      <div class="q-progress" id="qProgress">Question 1 of 10</div>
       <div class="q-score-live" id="qLive"></div>
     </div>
     <div class="q-segs" id="qSegs" aria-hidden="true"></div>
     <div class="q-card" id="qCard" data-n="01">
-      <span class="q-tag" id="qTag">문제 01</span>
+      <span class="q-tag" id="qTag">QUESTION 01</span>
       <p class="q-text" id="qText"></p>
       <div class="q-answers">
-        <button type="button" class="q-btn" id="btnTrue" data-v="true"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/></svg>맞다</button>
-        <button type="button" class="q-btn" id="btnFalse" data-v="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8l24 24M32 8L8 32"/></svg>틀리다</button>
+        <button type="button" class="q-btn" id="btnTrue" data-v="true"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/></svg>True</button>
+        <button type="button" class="q-btn" id="btnFalse" data-v="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8l24 24M32 8L8 32"/></svg>False</button>
       </div>
       <div class="q-feedback" id="qFeedback" hidden></div>
-      <button type="button" class="q-next" id="qNext" hidden>다음 문제</button>
+      <button type="button" class="q-next" id="qNext" hidden>Next Question</button>
     </div>
   </section>
 
   <section id="quizResult" class="result" hidden>
-    <div class="r-seal" aria-hidden="true">만점<br>달성</div>
+    <div class="r-seal" aria-hidden="true">PERFECT<br>SCORE</div>
     <p class="r-score" id="rScore"></p>
     <div class="r-ring">
       <svg viewBox="0 0 150 150" aria-hidden="true"><circle class="bg" cx="75" cy="75" r="64"/><circle class="fg" id="rFg" cx="75" cy="75" r="64"/></svg>
-      <div class="r-num"><b id="rNum">0</b><span>10점 만점</span></div>
+      <div class="r-num"><b id="rNum">0</b><span>OUT OF 10</span></div>
     </div>
     <p class="r-msg" id="rMsg"></p>
     <div class="r-btns">
-      <button type="button" class="r-btn" id="btnAgain">다시 도전하기</button>
-      <a class="r-btn alt" id="btnHome" href="https://epicjapanexplorer.com/ko/">홈으로 돌아가기</a>
+      <button type="button" class="r-btn" id="btnAgain">Try Again</button>
+      <a class="r-btn alt" id="btnHome" href="https://epicjapanexplorer.com/">Back to Home</a>
     </div>
   </section>
 </main>
 
 <footer>
   <span>© 2026 Epic Japan Explorer — epicjapanexplorer</span>
-  <span><a href="about.html" class="footer-link">제작자 소개 및 문의</a> · <a href="privacy.html" class="footer-link">개인정보 처리방침</a></span>
+  <span><a href="about.html" class="footer-link">About the Creator &amp; Contact</a> · <a href="privacy.html" class="footer-link">Privacy Policy</a></span>
 </footer>
 
 <script>
 (function(){
   var Q=[
-    {q:"일본의 음식점에서는 일반적으로 팁을 주지 않아도 됩니다.",a:true,e:"일본에는 팁 문화가 없습니다. 일부 전통 고급 료칸에서는 작은 감사의 표시인 <i>고코로즈케(心付け)</i>를 받기도 하지만, 결코 필수는 아닙니다."},
-    {q:"젓가락으로 집기 어려운 음식은 찔러서 먹어도 괜찮다.",a:false,e:"젓가락으로 음식을 찌르는 것은 예의에 어긋난다고 여깁니다. 대신 음식을 작게 나누어 집어 보세요."},
-    {q:"일본에서 가장 많은 사람이 찾는 등산 명소는 도쿄에 있다.",a:true,e:"도쿄 하치오지에 있는 다카오산은 연중 많은 등산객이 찾습니다. 접근성이 좋고 자연과 등산로가 잘 갖춰져 있어 인기가 높습니다."},
-    {q:"추울 때는 온천탕에 바로 들어가도 된다.",a:false,e:"대욕장에 들어가기 전에는 몸을 씻거나 따뜻한 물로 헹궈야 합니다. 시설의 입욕 규칙을 따르세요."},
-    {q:"도쿄와 오사카에서는 에스컬레이터에서 서는 쪽이 서로 다르다.",a:true,e:"일반적으로 도쿄에서는 왼쪽, 오사카에서는 오른쪽에 섭니다. 다만 지역에 따라 다를 수 있으며, 안전을 위해 에스컬레이터에서 걷는 것은 권장되지 않습니다."},
-    {q:"일본의 장례식은 일반적으로 신사에서 치른다.",a:false,e:"일본의 장례식은 대부분 불교식으로 진행됩니다. 신도식 장례도 있으며, <i>신소사이(神葬祭)</i>라고 부릅니다."},
-    {q:"일본의 초등학생들은 자기 교실을 직접 청소한다.",a:true,e:"학생들이 교실과 복도를 직접 청소하는 경우가 많습니다. 이는 책임감과 협동심을 기르는 데 도움이 됩니다."},
-    {q:"불교 사찰에서는 기도할 때 손뼉을 친다.",a:false,e:"불교 사찰에서는 보통 두 손을 모으고 조용히 기도합니다. 손뼉을 치는 것은 주로 신사의 참배 의식과 관련이 있습니다."},
-    {q:"신도(神道)의 최고신은 여신이다.",a:true,e:"일본 황실의 조상신이자 태양의 여신인 아마테라스는 신도에서 가장 중요한 신 중 하나입니다."},
-    {q:"일본 기차에서 휴대전화로 통화하는 것은 예의에 어긋난다.",a:true,e:"기차 안에서는 통화를 삼가는 것이 일반적인 매너입니다. 휴대전화를 무음 모드로 해 두고, 통화는 내린 뒤에 하세요."}
+    {q:"Tipping is generally not expected at restaurants in Japan.",a:true,e:"Tipping is not customary in Japan. Some traditional luxury ryokan accept <i>kokorozuke</i>, a small token of appreciation, but it is never required."},
+    {q:"If food is difficult to pick up with chopsticks, it\u2019s okay to stab it.",a:false,e:"Stabbing food with chopsticks is considered bad manners. Try breaking the food into smaller pieces instead."},
+    {q:"The most visited hiking mountain in Japan is in Tokyo.",a:true,e:"Mount Takao in Hachioji, Tokyo, attracts many hikers year-round. It\u2019s popular for its easy access, nature, and hiking trails."},
+    {q:"If you\u2019re cold, you can jump straight into a hot spring bath.",a:false,e:"Wash yourself or rinse off with hot water before entering the communal bath. Follow the facility\u2019s bathing rules."},
+    {q:"People stand on different sides of escalators in Tokyo and Osaka.",a:true,e:"People generally stand on the left in Tokyo and on the right in Osaka. However, practices vary, and walking on escalators is discouraged for safety."},
+    {q:"Funerals in Japan are generally held at Shinto shrines.",a:false,e:"Most Japanese funerals follow Buddhist traditions. Shinto funerals do exist and are known as <i>shins\u014dsai</i>."},
+    {q:"Elementary school students in Japan clean their own classrooms.",a:true,e:"Students often clean classrooms and hallways themselves. This helps teach responsibility and cooperation."},
+    {q:"People clap their hands when praying at Buddhist temples.",a:false,e:"At Buddhist temples, people generally pray quietly with their hands together. Clapping is commonly associated with Shinto shrine rituals."},
+    {q:"The highest deity in Shinto is a goddess.",a:true,e:"Amaterasu, the sun goddess and ancestral deity of Japan\u2019s Imperial Family, is one of Shinto\u2019s most important deities."},
+    {q:"Talking on your phone on Japanese trains is considered bad manners.",a:true,e:"Passengers are generally expected to avoid phone calls on trains. Set your phone to silent mode and take calls after getting off."}
   ];
   var i=0,score=0,answered=false,marks=[];
   var $=function(id){return document.getElementById(id);};
@@ -273,15 +270,15 @@
   }
   function show(){
     answered=false;
-    $('qProgress').innerHTML='문제 <b>'+(i+1)+'</b> / '+Q.length;
-    $('qLive').textContent=marks.length?('점수 '+score):'';
-    $('qTag').textContent='문제 '+pad(i+1);
+    $('qProgress').innerHTML='Question <b>'+(i+1)+'</b> of '+Q.length;
+    $('qLive').textContent=marks.length?('SCORE '+score):'';
+    $('qTag').textContent='QUESTION '+pad(i+1);
     card.setAttribute('data-n',pad(i+1));
     $('qText').textContent=Q[i].q;
     [bT,bF].forEach(function(b){b.disabled=false;b.className='q-btn';});
     document.querySelector('.q-answers').classList.remove('solved');
     fb.hidden=true;nx.hidden=true;
-    nx.innerHTML=(i===Q.length-1)?'내 점수 보기 &rarr;':'다음 문제 &rarr;';
+    nx.innerHTML=(i===Q.length-1)?'See My Score &rarr;':'Next Question &rarr;';
     paintSegs();
     if(!reduce){card.classList.remove('enter');void card.offsetWidth;card.classList.add('enter');}
   }
@@ -296,9 +293,9 @@
     });
     document.querySelector('.q-answers').classList.add('solved');
     fb.className='q-feedback '+(ok?'ok':'ng');
-    fb.innerHTML='<span class="q-seal" aria-hidden="true">'+(ok?'✓':'✕')+'</span><div><span class="q-verdict">'+(ok?'정답입니다!':'아쉽습니다 — 정답은 ‘'+(Q[i].a?'맞다':'틀리다')+'’입니다.')+'</span>'+Q[i].e+'</div>';
+    fb.innerHTML='<span class="q-seal" aria-hidden="true">'+(ok?'✓':'✕')+'</span><div><span class="q-verdict">'+(ok?'Correct!':'Not quite — the answer is '+(Q[i].a?'True':'False')+'.')+'</span>'+Q[i].e+'</div>';
     fb.hidden=false;nx.hidden=false;
-    $('qLive').textContent='점수 '+score;
+    $('qLive').textContent='SCORE '+score;
     paintSegs();
     nx.focus({preventScroll:true});
     try{nx.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});}catch(e){}
@@ -320,13 +317,13 @@
   }
   function finish(){
     play.hidden=true;res.hidden=false;document.body.classList.add('is-result');
-    $('rScore').textContent='내 점수: '+score+' / '+Q.length;
+    $('rScore').textContent='Your Score: '+score+' / '+Q.length;
     $('rNum').textContent=score;
     var m=$('rMsg'),t;
-    if(score<=3)t="이제 막 시작하셨네요!";
-    else if(score<=6)t="나쁘지 않아요, 일본 탐험가님!";
-    else if(score<=9)t="일본을 꽤 잘 알고 계시네요!";
-    else t="잠깐… 혹시 일본 분이시죠?";
+    if(score<=3)t="You’re Just Getting Started!";
+    else if(score<=6)t="Not Bad, Japan Explorer!";
+    else if(score<=9)t="You Know Japan Pretty Well!";
+    else t="Wait… You’re Japanese, aren’t you?";
     m.textContent=t; m.className='r-msg'+(score===10?' perfect':'');
     res.className='result'+(score===10?' perfect':'');
     var fg=$('rFg');fg.style.transition='none';fg.style.strokeDashoffset='402';void fg.getBoundingClientRect();
