@@ -14,6 +14,11 @@
 <title>日本の絶景・絶品ルーレット｜Epic Japan Explorer</title>
 <meta name="description" content="日本全国47都道府県から絶景と絶品グルメをランダムに発見！次の日本旅行で出会いたい場所や料理を見つけよう。">
 <link rel="canonical" href="https://epicjapanexplorer.com/jp/roulette.html">
+<link rel="alternate" hreflang="en" href="https://epicjapanexplorer.com/roulette.html">
+<link rel="alternate" hreflang="ja" href="https://epicjapanexplorer.com/jp/roulette.html">
+<link rel="alternate" hreflang="zh-TW" href="https://epicjapanexplorer.com/zh-tw/roulette.html">
+<link rel="alternate" hreflang="ko" href="https://epicjapanexplorer.com/ko/roulette.html">
+<link rel="alternate" hreflang="x-default" href="https://epicjapanexplorer.com/roulette.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="映えるトラベル&amp;グルメ">
 <meta property="og:url" content="https://epicjapanexplorer.com/jp/roulette.html">
@@ -25,6 +30,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{--washi:#fafafa;--washi-deep:#f0eeec;--sumi:#2d3748;--aiiro:#1a365d;--aiiro-deep:#0f2340;--shu:#c53030;--shu-deep:#9b2c2c;--gold:#b7791f;--line:#e2e8f0;--radius:4px;--font-display:'Shippori Mincho',serif;--font-body:'Noto Sans JP',sans-serif;}
+
+
   *{box-sizing:border-box;}
   body{margin:0;background:var(--washi);background-image:radial-gradient(circle at 15% 10%,rgba(26,54,93,.05),transparent 45%),radial-gradient(circle at 90% 80%,rgba(197,48,48,.06),transparent 40%);color:var(--sumi);font-family:var(--font-body);line-height:1.8;}
   a{color:inherit;}
@@ -116,20 +123,27 @@
 <script>
 /* ===== 表示文言(多言語化の際はこのオブジェクトだけ差し替える) ===== */
 const T = {
-  title:'日本の絶景・絶品ルーレット',
-  copy:'あなたの運が引き寄せるのは？',
-  lede:'47都道府県の厳選した景色とグルメを発見しませんか？',
-  catScenery:'絶景', catGourmet:'絶品グルメ',
-  idleScenery:'47都道府県から<br>運命の1か所を抽選',
-  idleGourmet:'47都道府県から<br>運命の1皿を抽選',
-  spinScenery:'絶景ルーレットを回す', spinGourmet:'絶品ルーレットを回す',
-  headScenery:'あなたが出会った日本の絶景！', headGourmet:'あなたが出会った日本の絶品！',
-  moreScenery:'この県に行く', moreGourmet:'この県に行く',
-  again:'もう一度回す！', share:'結果をシェア', copied:'リンクをコピーしました', copyFail:'コピーできませんでした。URLを直接コピーしてください。',
-  shareTextScenery:'日本の絶景ルーレットで出会ったのは',
-  shareTextGourmet:'日本の絶品グルメルーレットで出会ったのは',
-  imgFail:'画像を読み込めませんでした。もう一度お試しください。',
-  note:'写真は各都道府県ページの掲載写真から抽選しています。'
+  title:"日本の絶景・絶品ルーレット",
+  copy:"あなたの運が引き寄せるのは？",
+  lede:"47都道府県の厳選した景色とグルメを発見しませんか？",
+  catScenery:"絶景",
+  catGourmet:"絶品グルメ",
+  idleScenery:"47都道府県から<br>運命の1か所を抽選",
+  idleGourmet:"47都道府県から<br>運命の1皿を抽選",
+  spinScenery:"絶景ルーレットを回す",
+  spinGourmet:"絶品ルーレットを回す",
+  headScenery:"あなたが出会った日本の絶景！",
+  headGourmet:"あなたが出会った日本の絶品！",
+  moreScenery:"この県に行く",
+  moreGourmet:"この県に行く",
+  again:"もう一度回す！",
+  share:"結果をシェア",
+  copied:"リンクをコピーしました",
+  copyFail:"コピーできませんでした。URLを直接コピーしてください。",
+  shareTextScenery:"日本の絶景ルーレットで出会ったのは「{p}・{n}」 #映えるトラベル #EpicJapanExplorer",
+  shareTextGourmet:"日本の絶品グルメルーレットで出会ったのは「{p}・{n}」 #映えるトラベル #EpicJapanExplorer",
+  imgFail:"画像を読み込めませんでした。もう一度お試しください。",
+  note:"写真は各都道府県ページの掲載写真から抽選しています。",
 };
 /* ===== 抽選データ(既存サイトのDATA配列から生成:[都道府県コード, 名称, 説明, スロット名]) =====
    画像URL = 画像ベース/コード/コード-view|food-スロット名.jpg */
@@ -210,7 +224,7 @@ function showResult(k,it,src,scroll){
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2200); }
 async function share(k,it){
   const cfg=KIND[k], p=PREF[it.code], url=permalink(k,it);
-  const text=T[cfg.shareText]+'「'+p.name+'・'+it.name+'」 #映えるトラベル #EpicJapanExplorer';
+  const text=T[cfg.shareText].replace('{p}',p.name).replace('{n}',it.name);
   ga('roulette_share',{category:k,prefecture:p.name,item:it.name});
   if(navigator.share){ try{ await navigator.share({title:T.title,text:text,url:url}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
   try{ await navigator.clipboard.writeText(text+' '+url); toast(T.copied); }
