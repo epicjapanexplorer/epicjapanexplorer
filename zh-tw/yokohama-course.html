@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>橫濱灣區一日模範行程(懷舊與摩登) | Epic Japan Explorer</title>
+<meta name="description" content="巡遊汽車道、合味道泡麵博物館、橫濱Hammerhead、紅磚倉庫、象鼻公園與橫濱中華街的橫濱灣區一日模範行程。地圖上一目了然景點位置與交通方式,也可儲存為PDF。">
+<link rel="canonical" href="https://epicjapanexplorer.com/zh-tw/yokohama-course.html">
+<link rel="alternate" hreflang="en" href="https://epicjapanexplorer.com/yokohama-course.html">
+<link rel="alternate" hreflang="ja" href="https://epicjapanexplorer.com/jp/yokohama-course.html">
+<link rel="alternate" hreflang="zh-TW" href="https://epicjapanexplorer.com/zh-tw/yokohama-course.html">
+<link rel="alternate" hreflang="ko" href="https://epicjapanexplorer.com/ko/yokohama-course.html">
+<link rel="alternate" hreflang="x-default" href="https://epicjapanexplorer.com/yokohama-course.html">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --washi:#fafafa; --washi-deep:#f0eeec; --sumi:#2d3748; --aiiro:#1a365d; --aiiro-deep:#0f2340;
+    --shu:#c53030; --shu-deep:#9b2c2c; --gold:#ecc94b; --line:#e2e8f0; --radius:2px;
+    --font-display:'Noto Serif TC', serif; --font-body:'Noto Sans TC', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--washi);color:var(--sumi);font-family:var(--font-body);line-height:1.7;}
+  a{color:inherit;}
+  header{padding:40px 6vw 28px;border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:16px;margin-bottom:4px;}
+  .brand .mark{width:34px;height:34px;min-width:34px;flex:none;display:block;}
+  .brand .divider{width:1px;height:26px;background:var(--line);flex:none;}
+  .brand-name{font-family:var(--font-display);font-weight:700;font-size:clamp(20px,3.6vw,26px);color:var(--shu);line-height:1.1;}
+  .brand-name .accent{color:var(--aiiro-deep);}
+  .back-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:13px;font-weight:700;color:var(--aiiro-deep);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;}
+  .back-link:hover{color:var(--shu);border-color:var(--shu);}
+  .intro{max-width:1200px;margin:0 auto;padding:32px 6vw 8px;}
+  .eyebrow{font-size:12px;letter-spacing:.12em;color:#b7791f;font-weight:700;margin-bottom:8px;}
+  h1{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,4.6vw,38px);color:var(--aiiro-deep);margin:0 0 8px;}
+  .meta{font-size:14px;color:#5a5f5f;}
+  .tip{margin-top:12px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);padding:8px 12px;font-size:13.5px;}
+  .top-btns{margin-top:14px}
+  .top-btns button{border:1px solid var(--shu);background:#fff;color:var(--shu);font-weight:700;border-radius:var(--radius);padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit}
+  .top-btns button:hover{background:var(--shu);color:#fff}
+  .wrap{max-width:1200px;margin:0 auto;padding:16px 6vw 70px;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;align-items:start}
+  #map{height:calc(100vh - 24px);max-height:760px;border-radius:var(--radius);border:1px solid var(--line);background:#e8e4dc;position:sticky;top:12px;overflow:hidden;z-index:0}
+  .reset{z-index:5;position:absolute;right:10px;top:10px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:6px 10px;font-size:13px;cursor:pointer;color:var(--sumi);font-family:inherit}
+  @media(max-width:800px){.wrap{grid-template-columns:minmax(0,1fr);gap:10px;padding:0 0 60px}.intro{padding-bottom:12px}#map{order:-1;height:36vh;position:sticky;top:0;z-index:10;max-height:none;border-radius:0;border-width:0 0 1px}#list{padding:0 4vw}.btns,.note{margin-left:0}}
+  .stop{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;scroll-margin-top:38vh;transition:box-shadow .2s}
+  .stop.on{box-shadow:0 0 0 2px var(--shu)}
+  .stop img{display:block;width:100%;height:150px;object-fit:cover;background:var(--washi-deep)}
+  .sb{padding:12px 16px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+  .num{width:30px;height:30px;border-radius:50%;background:var(--aiiro-deep);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .stop.on .num{background:var(--shu)}
+  .time{font-size:12.5px;color:var(--shu);font-weight:700;letter-spacing:.04em}
+  .name{font-family:var(--font-display);font-size:19px;font-weight:700;margin:0;color:var(--aiiro-deep)}
+  .desc{font-size:14px;margin:4px 0 0;color:#33372f}
+  .eat{margin-top:8px;background:#fdf3f1;border-left:3px solid var(--shu);padding:4px 10px;font-size:13px}
+  .move{margin:4px 0 4px 16px;padding-left:22px;border-left:3px dotted var(--shu);font-size:13px;color:#5a5f5f;min-height:30px;display:flex;align-items:center}
+  .btns{margin-top:16px;display:grid;gap:8px}
+  .btns a{display:block;text-align:center;padding:12px;border-radius:var(--radius);background:var(--shu);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+  .btns a:hover{background:var(--shu-deep)}
+  .note{color:#8a8f8f;font-size:12px;margin-top:12px}
+  .pinw{display:flex;align-items:center;gap:6px;cursor:pointer}
+  .pin{width:28px;height:28px;border-radius:50%;background:var(--shu);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.45);font-size:13px}
+  .pin.on{background:#111;transform:scale(1.2)}
+  .pn{font-weight:700;font-size:13px;background:#fff;padding:1px 7px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap}
+  .seglbl{font-weight:700;font-size:11px;background:#fff;border:2px solid #999;border-radius:12px;padding:0 6px;white-space:nowrap}
+  .hide-seg .seglbl{display:none}
+  #printmap,.printonly{display:none}
+  @media print{
+    body{background:#fff}.top-btns,.btns,.reset,#map,.note,.back-link{display:none!important}
+    header{padding:0 0 6px}.brand-logo{height:44px}.wrap{display:block;padding:0}.intro{padding:8px 0 0}
+    #printmap{display:block;width:100%;max-height:420px;object-fit:contain;border:1px solid #ccc;margin:6px 0 10px}
+    .printonly{display:block;font-size:11px;color:#666;margin-top:10px}
+    .stop{break-inside:avoid;border:1px solid #ccc;box-shadow:none}.stop img{height:90px}
+    .move{break-inside:avoid;min-height:20px}
+  }
+  footer{padding:36px 6vw 48px;border-top:1px solid var(--line);font-size:12px;color:#7d7a70;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .footer-link{color:var(--shu);font-weight:700;text-decoration:none;border-bottom:1px solid var(--shu);}
+@media print{footer{display:none}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Epic Japan Explorer">
+<meta property="og:url" content="https://epicjapanexplorer.com/zh-tw/yokohama-course.html">
+<meta property="og:title" content="橫濱灣區一日模範行程(懷舊與摩登) | Epic Japan Explorer">
+<meta property="og:description" content="巡遊汽車道、合味道泡麵博物館、橫濱Hammerhead、紅磚倉庫、象鼻公園與橫濱中華街的橫濱灣區一日模範行程。地圖上一目了然景點位置與交通方式,也可儲存為PDF。">
+<meta property="og:image" content="https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/14/14-view-akarenga.jpg">
+<meta property="og:locale" content="zh_TW">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://epicjapanexplorer.com/#website",
+      "url": "https://epicjapanexplorer.com/",
+      "name": "Epic Japan Explorer",
+      "inLanguage": "zh-TW"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://epicjapanexplorer.com/zh-tw/yokohama-course.html#webpage",
+      "url": "https://epicjapanexplorer.com/zh-tw/yokohama-course.html",
+      "name": "橫濱灣區一日模範行程(懷舊與摩登) | Epic Japan Explorer",
+      "inLanguage": "zh-TW",
+      "isPartOf": {
+        "@id": "https://epicjapanexplorer.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/14/14-view-akarenga.jpg"
+      },
+      "description": "巡遊汽車道、合味道泡麵博物館、橫濱Hammerhead、紅磚倉庫、象鼻公園與橫濱中華街的橫濱灣區一日模範行程。地圖上一目了然景點位置與交通方式,也可儲存為PDF。"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12,100 L60,22 L108,100 Z" fill="#1c3a5e"/><path d="M60,22 L74,50 L46,50 Z" fill="#f4efe3"/></svg>
+    <span class="divider"></span>
+    <span class="brand-name">Epic<span class="accent">Japan</span>Explorer</span>
+  </div>
+  <a class="back-link" href="kanagawa.html">← 返回神奈川縣</a>
+</header>
+
+<section class="intro">
+  <div class="eyebrow">模範行程</div>
+  <h1>橫濱灣區一日模範行程<br><span style="font-size:.62em;font-weight:500">盡享懷舊與摩登,漫步海灣,夜晚前往中華街</span></h1>
+  <div class="meta">港未來站出發 ／ 9:30〜18:30 ／ 以步行為主</div>
+  <div class="tip">💡 合味道泡麵博物館的自製杯麵體驗,以及橫濱Wonderia(週末),建議事先預約。</div>
+  <div class="top-btns"><button id="pdf">📄 儲存為PDF(列印)</button></div>
+  <img id="printmap" alt="路線地圖">
+</section>
+
+<div class="wrap">
+  <div id="list"></div>
+  <div id="map"><button class="reset" id="reset">查看全部</button></div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const IMG='https://pub-7806a0647a9943448e15f9e00f8ed59e.r2.dev/images/prefectures/';
+const imgUrl=f=>IMG+f.slice(0,2)+'/'+f;
+const S=[
+{t:"9:30",e:"🚉",n:"港未來站",img:"14-view-minatomiraista.jpg",d:["從6號出口前往地面,朝皇后廣場方向前進"],ll:[35.4573889, 139.6327216],mv:["walk", "步行(約10分鐘)", "🚶10分"]},
+{t:"9:40",e:"⚓",n:"舊橫濱船塢・日本丸",img:"14-view-dock.jpg",d:["明治時代造船廠舊址,停泊著昔日的訓練帆船「日本丸」,是充滿港口歷史的景點"],ll:[35.45502678492961, 139.6324045068296],mv:["walk", "步行(約5分鐘)", "🚶5分", [[35.45409767758501, 139.63187308965564], [35.45371494558892, 139.63111808846122], [35.45317119906123, 139.63157821795085]]]},
+{t:"10:00",e:"🚂",n:"汽車道",img:"14-view-kishamichi.jpg",d:["利用昔日鐵路廢線打造的步道,可欣賞港口風景"],ll:[35.45262459012556, 139.63251464525447],mv:["walk", "步行(約15分鐘)", "🚶15分", [[35.452871254335335, 139.63452573591658], [35.453282968267644, 139.6360211986137], [35.453145711479856, 139.6379394849271], [35.45435989804841, 139.6373821449921], [35.45495114748674, 139.63779690959336], [35.455457929259644, 139.63832832672648]]]},
+{t:"10:30",e:"🍜",n:"合味道泡麵博物館",img:"14-view-cupnoodle.jpg",d:["展示世界首款泡麵誕生的歷史。可體驗製作原創杯麵,相當受歡迎,建議事先預約"],ll:[35.45546000750926, 139.6385118308126],mv:["walk", "步行(約5分鐘)", "🚶5分"]},
+{t:"12:00",e:"⚓",n:"橫濱Hammerhead",img:"14-view-hammerhead.jpg",d:["保留橫濱港歷史起重機、並附設郵輪碼頭的商業設施", "在時尚的餐廳享用午餐吧!"],eat:"午餐",ll:[35.4560818, 139.64181],mv:["walk", "步行(約10分鐘)", "🚶10分", [[35.455299496839125, 139.64169708049195], [35.454694488330986, 139.64253122599402], [35.45425701780436, 139.6433767981566]]]},
+{t:"13:00",e:"🛳️",n:"海上保安資料館橫濱館",img:"14-view-kaijohohoan.jpg",d:["可透過海上保安廳的活動認識日本海域安全,並有令人震驚的工作船展示"],ll:[35.4542745, 139.644265],mv:["walk", "步行(約10分鐘)", "🚶10分"]},
+{t:"14:00",e:"🧱",n:"橫濱紅磚倉庫",img:"14-view-akarenga.jpg",d:["歷史悠久的倉庫,重生為時尚的商業・文化設施"],ll:[35.4526321, 139.6428944],mv:["walk", "步行(約10分鐘)", "🚶10分", [[35.451377058035135, 139.6420900351518], [35.45102334404649, 139.64212431508633], [35.45038106996908, 139.64232999478386]]]},
+{t:"15:00",e:"🐘",n:"象鼻公園",img:"14-view-elephant.jpg",d:["1854年培里再度來航時一行人登陸之處,附近並簽訂了日美和親條約"],ll:[35.449579430022695, 139.6429289622576],mv:["walk", "步行(約5分鐘)", "🚶5分"]},
+{t:"15:10",e:"📚",n:"橫濱開港資料館",img:"14-view-yokohamamuse.jpg",d:["介紹從橫濱開港起步、國際都市橫濱歷史的資料館"],ll:[35.44777012623621, 139.6438051916564],mv:["walk", "步行(約15分鐘)", "🚶15分", [[35.44773542685383, 139.64337924677628], [35.44495942845957, 139.64121301289035], [35.44408199475806, 139.63903460912346]]]},
+{t:"17:00",e:"🪼",n:"橫濱Wonderia",img:"14-view-wonderia.jpg",d:["運用數位科技,體驗奇幻自然與生物世界的沉浸式設施。週末建議事先預約"],ll:[35.4437898, 139.6374529],mv:["walk", "步行(約15分鐘)", "🚶15分", [[35.442458001570664, 139.63955138924436], [35.44116138492706, 139.64217552681038], [35.440667983970975, 139.6430553790266], [35.44199922866593, 139.64427803065752], [35.442343673024006, 139.64596917499824]]]},
+{t:"18:30",e:"🐉",n:"橫濱中華街",img:"14-view-chinatown.jpg",d:["日本規模最大級的中華街。多樣的道地中華料理與充滿異國情調的街景是其魅力", "晚餐就盡情享用道地中華料理吧!"],eat:"晚餐",ll:[35.4433582, 139.6455946]}
+];
+const COL={taxi:'#6b7b8c',walk:'#c0392b',train:'#f39800',bus:'#2f855a',bike:'#7b4fa3'};
+const list=document.getElementById('list');
+S.forEach((s,i)=>{
+ list.insertAdjacentHTML('beforeend','<div class="stop" id="st'+i+'" data-i="'+i+'">'+(s.img?'<img src="'+imgUrl(s.img)+'" alt="'+s.n+'" onerror="this.style.display=\'none\'">':'')+'<div class="sb"><div class="num">'+(i+1)+'</div><div><div class="time">'+s.t+'</div><p class="name">'+s.e+' '+s.n+'</p>'+(s.d.length?'<p class="desc">'+s.d.join('<br>')+'</p>':'')+(s.eat?'<div class="eat">🍽 '+s.eat+'</div>':'')+'</div></div></div>');
+ if(s.mv)list.insertAdjacentHTML('beforeend','<div class="move">'+({taxi:'🚕',walk:'🚶',train:'🚃',bus:'🚌',bike:'🚲'})[s.mv[0]]+' '+s.mv[1]+'</div>');
+});
+const gm=(a,b)=>{const c=i=>S[i].ll[0]+','+S[i].ll[1];let w=[];for(let i=a+1;i<b;i++)w.push(c(i));return 'https://www.google.com/maps/dir/?api=1&origin='+c(a)+'&destination='+c(b)+(w.length?'&waypoints='+w.join('%7C'):'')+'&travelmode=walking'};
+list.insertAdjacentHTML('beforeend','<div class="btns"><a target="_blank" rel="noopener" href="'+gm(0,5)+'">在Google地圖開啟上午路線(① → ⑥)</a><a target="_blank" rel="noopener" href="'+gm(5,10)+'">在Google地圖開啟下午路線(⑥ → ⑪)</a></div><p class="note screen">※線條只是連結各景點的參考,並非實際路線。詳細路線請以Google地圖確認。地圖:地理院地圖(GSI)</p><p class="printonly">橫濱灣區一日模範行程 ／ 地圖:日本國土地理院(地理院地圖) ／ 線條僅供參考</p>');
+
+const STYLE='https://gsi-cyberjapan.github.io/gsivectortile-mapbox-gl-js/pale.json';
+const RASTER={version:8,sources:{r:{type:'raster',tiles:['https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png'],tileSize:256,maxzoom:18}},layers:[{id:'r',type:'raster',source:'r'}]};
+const pts=S.map(s=>[s.ll[1],s.ll[0]]);
+const b=new maplibregl.LngLatBounds();pts.forEach(p=>b.extend(p));S.forEach(s=>{if(s.mv&&s.mv[3])s.mv[3].forEach(v=>b.extend([v[1],v[0]]))});const pl=i=>[pts[i],...((S[i].mv&&S[i].mv[3])||[]).map(v=>[v[1],v[0]]),pts[i+1]];const midp=i=>{const p=pl(i);const d=[];let t=0;for(let k=0;k<p.length-1;k++){t+=Math.hypot(p[k+1][0]-p[k][0],p[k+1][1]-p[k][1]);d.push(t)}let h=t/2,k=0;while(k<d.length-1&&d[k]<h)k++;const a=k?d[k-1]:0,r=(h-a)/((d[k]-a)||1);return [p[k][0]+(p[k+1][0]-p[k][0])*r,p[k][1]+(p[k+1][1]-p[k][1])*r]};
+const FIT={padding:{top:60,bottom:60,left:70,right:110},duration:600};
+const mapEl=document.getElementById('map');
+const map=new maplibregl.Map({container:'map',style:STYLE,bounds:b,fitBoundsOptions:FIT,attributionControl:false,maxZoom:18,preserveDrawingBuffer:true,canvasContextAttributes:{preserveDrawingBuffer:true}});
+map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
+map.addControl(new maplibregl.AttributionControl({customAttribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院地圖</a>'}));
+window.addEventListener('load',()=>{map.resize();map.fitBounds(b,{...FIT,duration:0})});
+window.addEventListener('resize',()=>{map.resize()});
+let loaded=false,fell=false;
+map.on('error',()=>{if(!loaded&&!fell){fell=true;map.setStyle(RASTER)}});
+function decorate(){
+ try{map.getStyle().layers.forEach(l=>{if(l.type==='symbol'&&l.layout&&l.layout['icon-image'])map.setLayoutProperty(l.id,'icon-image',null)})}catch(e){}
+ if(map.getSource('route'))return;
+ const f=[];for(let i=0;i<S.length-1;i++)f.push({type:'Feature',properties:{m:S[i].mv[0]},geometry:{type:'LineString',coordinates:pl(i)}});
+ map.addSource('route',{type:'geojson',data:{type:'FeatureCollection',features:f}});
+ const c=['match',['get','m'],'taxi',COL.taxi,'walk',COL.walk,'bus',COL.bus,'bike',COL.bike,COL.train];
+ map.addLayer({id:'r-solid',type:'line',source:'route',filter:['!=',['get','m'],'walk'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':c,'line-width':5,'line-opacity':.9}});
+ map.addLayer({id:'r-dash',type:'line',source:'route',filter:['==',['get','m'],'walk'],paint:{'line-color':c,'line-width':5,'line-dasharray':[1.2,1.2]}});
+}
+map.on('style.load',()=>{loaded=true;decorate()});
+for(let i=0;i<S.length-1;i++){
+ const el=document.createElement('div');el.className='seglbl';el.style.borderColor=COL[S[i].mv[0]];el.textContent=S[i].mv[2];
+ new maplibregl.Marker({element:el}).setLngLat(midp(i)).addTo(map);
+}
+const tz=()=>mapEl.classList.toggle('hide-seg',map.getZoom()<12.2);
+map.on('zoom',tz);map.on('load',tz);tz();
+S.forEach((s,i)=>{
+ const el=document.createElement('div');el.className='pinw';el.innerHTML='<div class="pin">'+(i+1)+'</div><div class="pn">'+s.n+'</div>';
+ el.addEventListener('click',e=>{e.stopPropagation();sel(i,true)});
+ new maplibregl.Marker({element:el,anchor:'left',offset:[-14,0]}).setLngLat(pts[i]).addTo(map);
+});
+function mark(i){
+ document.querySelectorAll('.stop').forEach((e,j)=>e.classList.toggle('on',i===j));
+ document.querySelectorAll('.pin').forEach((e,j)=>e.classList.toggle('on',i===j));
+}
+function sel(i,scroll){mark(i);map.flyTo({center:pts[i],zoom:15,duration:600});if(scroll)document.getElementById('st'+i).scrollIntoView({behavior:'smooth',block:'nearest'})}
+document.querySelectorAll('.stop').forEach(e=>e.addEventListener('click',()=>sel(+e.dataset.i,false)));
+document.getElementById('reset').onclick=()=>{document.querySelectorAll('.stop,.pin').forEach(e=>e.classList.remove('on'));map.fitBounds(b,FIT)};
+// PDF (print): insert map snapshot, then open print dialog
+document.getElementById('pdf').onclick=async()=>{
+ await Promise.race([Promise.all([...document.querySelectorAll('.stop img')].map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r}))),new Promise(r=>setTimeout(r,5000))]);
+ try{
+  map.fitBounds(b,{...FIT,duration:0});
+  await Promise.race([new Promise(r=>map.once('idle',r)),new Promise(r=>setTimeout(r,3000))]);
+  const c=map.getCanvas(),o=document.createElement('canvas');o.width=c.width;o.height=c.height;
+  const x=o.getContext('2d');x.fillStyle='#ebe7df';x.fillRect(0,0,o.width,o.height);
+  await new Promise(r=>{map.once('render',()=>{x.drawImage(c,0,0);r()});map.triggerRepaint()});
+  const k=c.width/c.clientWidth;
+  x.textAlign='center';x.textBaseline='middle';
+  S.forEach((s,i)=>{const p=map.project(pts[i]);x.beginPath();x.arc(p.x*k,p.y*k,13*k,0,7);x.fillStyle='#c0392b';x.fill();x.lineWidth=3*k;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='bold '+(13*k)+'px sans-serif';x.fillText(i+1,p.x*k,p.y*k+k)});
+  document.getElementById('printmap').src=o.toDataURL('image/jpeg',.9);
+ }catch(e){}
+ setTimeout(()=>window.print(),300);
+};
+</script>
+<footer>
+  <span>© 2026 Epic Japan Explorer — epicjapanexplorer</span>
+  <span><a href="about.html" class="footer-link">關於創作者與聯絡方式</a> · <a href="privacy.html" class="footer-link">隱私權政策</a></span>
+</footer>
+
+</body>
+</html>
